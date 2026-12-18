@@ -172,7 +172,7 @@
       margin-bottom: 16px;
     }
 
-    /* TAB 樣式（藍白承億酒店風） */
+    /* TAB 樣式 */
     .tab-bar {
       display: flex;
       gap: 8px;
@@ -415,6 +415,76 @@
       text-decoration: underline;
     }
 
+    /* 第二進：購買須知 */
+    .notice-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .notice-box ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    /* 第二進：確認題 */
+    .confirm-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .confirm-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--white);
+    }
+
+    .confirm-question {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .yn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .yn-option {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      background: #f8fafc;
+      transition: all 0.15s;
+    }
+
+    .yn-option input[type="radio"] {
+      accent-color: var(--navy);
+    }
+
+    .yn-option:has(input:checked) {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
     /* 表單 */
     .form-group {
       margin-bottom: 16px;
@@ -448,11 +518,6 @@
       outline: none;
       border-color: var(--navy);
       box-shadow: 0 0 0 3px rgba(22, 50, 83, 0.12);
-    }
-
-    textarea.form-control {
-      min-height: 84px;
-      resize: vertical;
     }
 
     .summary-box {
@@ -509,8 +574,13 @@
 
     .error-msg {
       color: var(--danger);
-      font-size: 0.9rem;
-      margin-top: 6px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 14px;
       display: none;
     }
 
@@ -705,41 +775,21 @@
           <button type="button" class="tab-btn" onclick="switchInfoTab(1)">加價與優惠</button>
         </div>
 
-        <!-- TAB 1：票券介紹 -->
         <div class="tab-panel active" data-info-panel>
           <div class="price-highlight">
             <span class="label">每張住宿券</span>
             <span class="value">$1,699</span>
           </div>
           <table class="spec-list">
-            <tr>
-              <th>使用效期</th>
-              <td>無限期</td>
-            </tr>
-            <tr>
-              <th>有無早餐</th>
-              <td>附 2 客早餐</td>
-            </tr>
-            <tr>
-              <th>如何訂房</th>
-              <td>一律採電話訂房</td>
-            </tr>
-            <tr>
-              <th>入住房型</th>
-              <td>標準雙人房</td>
-            </tr>
-            <tr>
-              <th>可否加價升級房型</th>
-              <td>可以</td>
-            </tr>
-            <tr>
-              <th>可否加人 / 加床</th>
-              <td>參閱各分館網頁</td>
-            </tr>
+            <tr><th>使用效期</th><td>無限期</td></tr>
+            <tr><th>有無早餐</th><td>附 2 客早餐</td></tr>
+            <tr><th>如何訂房</th><td>一律採電話訂房</td></tr>
+            <tr><th>入住房型</th><td>標準雙人房</td></tr>
+            <tr><th>可否加價升級房型</th><td>可以</td></tr>
+            <tr><th>可否加人 / 加床</th><td>參閱各分館網頁</td></tr>
           </table>
         </div>
 
-        <!-- TAB 2：加價與優惠（內含 加價說明 / 優惠推薦） -->
         <div class="tab-panel" data-info-panel>
           <div class="subtab-bar" role="tablist" aria-label="加價與優惠子分頁">
             <button type="button" class="subtab-btn active" onclick="switchSubTab(0)">加價說明</button>
@@ -750,44 +800,14 @@
             <div class="rate-table-wrap">
               <table class="rate-table">
                 <thead>
-                  <tr>
-                    <th>館別</th>
-                    <th>平日</th>
-                    <th>旺日</th>
-                    <th>假日</th>
-                  </tr>
+                  <tr><th>館別</th><th>平日</th><th>旺日</th><th>假日</th></tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>淡水吹風</td>
-                    <td>憑券入住</td>
-                    <td>憑券入住</td>
-                    <td>憑券入住</td>
-                  </tr>
-                  <tr>
-                    <td>花蓮山知道</td>
-                    <td>憑券入住</td>
-                    <td>憑券入住</td>
-                    <td>憑券入住</td>
-                  </tr>
-                  <tr>
-                    <td>嘉義桃城茶樣子</td>
-                    <td>憑券入住</td>
-                    <td>+400</td>
-                    <td>+1,500</td>
-                  </tr>
-                  <tr>
-                    <td>南投潭日月</td>
-                    <td>憑券入住</td>
-                    <td>+800</td>
-                    <td>+1,500</td>
-                  </tr>
-                  <tr>
-                    <td>高雄承億酒店</td>
-                    <td>+2,500</td>
-                    <td>+3,000</td>
-                    <td>+4,000</td>
-                  </tr>
+                  <tr><td>淡水吹風</td><td>憑券入住</td><td>憑券入住</td><td>憑券入住</td></tr>
+                  <tr><td>花蓮山知道</td><td>憑券入住</td><td>憑券入住</td><td>憑券入住</td></tr>
+                  <tr><td>嘉義桃城茶樣子</td><td>憑券入住</td><td>+400</td><td>+1,500</td></tr>
+                  <tr><td>南投潭日月</td><td>憑券入住</td><td>+800</td><td>+1,500</td></tr>
+                  <tr><td>高雄承億酒店</td><td>+2,500</td><td>+3,000</td><td>+4,000</td></tr>
                 </tbody>
               </table>
             </div>
@@ -797,76 +817,34 @@
             <div class="rate-table-wrap">
               <table class="rate-table">
                 <thead>
-                  <tr>
-                    <th>館別</th>
-                    <th>平日</th>
-                    <th>旺日</th>
-                    <th>假日</th>
-                  </tr>
+                  <tr><th>館別</th><th>平日</th><th>旺日</th><th>假日</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>淡水吹風</td>
-                    <td>普通</td>
-                    <td>普通</td>
-                    <td>
-                      <span class="badge-deal badge-good">划算</span>
-                      <span class="sub-save">省約1,100</span>
-                    </td>
+                    <td>淡水吹風</td><td>普通</td><td>普通</td>
+                    <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,100</span></td>
                   </tr>
                   <tr>
-                    <td>花蓮山知道</td>
-                    <td>普通</td>
-                    <td>普通</td>
-                    <td>
-                      <span class="badge-deal badge-good">划算</span>
-                      <span class="sub-save">省約1,200</span>
-                    </td>
+                    <td>花蓮山知道</td><td>普通</td><td>普通</td>
+                    <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,200</span></td>
                   </tr>
                   <tr>
                     <td>嘉義桃城茶樣子</td>
-                    <td>
-                      <span class="badge-deal badge-good">划算</span>
-                      <span class="sub-save">省約1,100</span>
-                    </td>
-                    <td>
-                      <span class="badge-deal badge-good">划算</span>
-                      <span class="sub-save">省約1,400</span>
-                    </td>
-                    <td>
-                      <span class="badge-deal badge-great">很划算</span>
-                      <span class="sub-save">省約2,000</span>
-                    </td>
+                    <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,100</span></td>
+                    <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,400</span></td>
+                    <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約2,000</span></td>
                   </tr>
                   <tr>
                     <td>南投潭日月</td>
-                    <td>
-                      <span class="badge-deal badge-great">很划算</span>
-                      <span class="sub-save">省約2,200</span>
-                    </td>
-                    <td>
-                      <span class="badge-deal badge-great">很划算</span>
-                      <span class="sub-save">省約1,800</span>
-                    </td>
-                    <td>
-                      <span class="badge-deal badge-super">超划算</span>
-                      <span class="sub-save">省約2,500</span>
-                    </td>
+                    <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約2,200</span></td>
+                    <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約1,800</span></td>
+                    <td><span class="badge-deal badge-super">超划算</span><span class="sub-save">省約2,500</span></td>
                   </tr>
                   <tr>
                     <td>高雄承億酒店</td>
-                    <td>
-                      <span class="badge-deal badge-great">很划算</span>
-                      <span class="sub-save">省約2,400</span>
-                    </td>
-                    <td>
-                      <span class="badge-deal badge-super">超划算</span>
-                      <span class="sub-save">省約2,700</span>
-                    </td>
-                    <td>
-                      <span class="badge-deal badge-super">超划算</span>
-                      <span class="sub-save">省約3,200</span>
-                    </td>
+                    <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約2,400</span></td>
+                    <td><span class="badge-deal badge-super">超划算</span><span class="sub-save">省約2,700</span></td>
+                    <td><span class="badge-deal badge-super">超划算</span><span class="sub-save">省約3,200</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -884,38 +862,97 @@
       <button type="button" class="btn-primary" onclick="goStep(2)">前往填寫登記表單</button>
     </section>
 
-    <!-- 第二進：登記表單 -->
+    <!-- 第二進：購買須知 + 是/否確認題 + 基本資料 -->
     <section id="step-2" class="step">
       <div class="card">
-        <h2 class="section-title">票券團購登記</h2>
+        <h2 class="section-title">購買須知</h2>
+        <div class="notice-box">
+          <ul>
+            <li>本頁面非承億官方網站，僅利於賣方收集訂單用</li>
+            <li>票券為員工優惠券，僅內部發售，恕無法提供發票或統編</li>
+            <li>票券有限額，匯款下單後不等於交易成立，若最終未取得足夠票源以供購買，將退款回原帳戶</li>
+            <li>賣方順利取得票券後，預計於 1 月中旬陸續寄出，屆時將以電子郵件告知</li>
+          </ul>
+        </div>
+
+        <h2 class="section-title">確認題項</h2>
         <form id="order-form" novalidate>
+          <div class="confirm-list">
+            <div class="confirm-item">
+              <div class="confirm-question">1. 我已閱讀購買須知與加價說明，並同意賣方為了對帳、寄送及聯絡使用等資料</div>
+              <div class="yn-group">
+                <label class="yn-option"><input type="radio" name="agreeNotice" value="是" /> 是</label>
+                <label class="yn-option"><input type="radio" name="agreeNotice" value="否" /> 否</label>
+              </div>
+            </div>
+
+            <div class="confirm-item">
+              <div class="confirm-question">2. 我了解此票券為「員工優惠券」，故不得轉賣與退票，並會依個人使用習慣評估購買張數</div>
+              <div class="yn-group">
+                <label class="yn-option"><input type="radio" name="agreeNoResell" value="是" /> 是</label>
+                <label class="yn-option"><input type="radio" name="agreeNoResell" value="否" /> 否</label>
+              </div>
+            </div>
+
+            <div class="confirm-item">
+              <div class="confirm-question">3. 我了解持有票券即為員工之「親眷好友」，若訂房、入住有任何疑慮，會保持耐心與飯店方溝通，避免發生衝突與糾紛</div>
+              <div class="yn-group">
+                <label class="yn-option"><input type="radio" name="agreeCourtesy" value="是" /> 是</label>
+                <label class="yn-option"><input type="radio" name="agreeCourtesy" value="否" /> 否</label>
+              </div>
+            </div>
+
+            <div class="confirm-item">
+              <div class="confirm-question">4. 我保證我認識凃a，所以我可以買票券</div>
+              <div class="yn-group">
+                <label class="yn-option"><input type="radio" name="knowTu" value="是" /> 是</label>
+                <label class="yn-option"><input type="radio" name="knowTu" value="否" /> 否</label>
+              </div>
+            </div>
+
+            <div class="confirm-item">
+              <div class="confirm-question">5. 我會按時付款，並會在半天內回覆訊息或留言</div>
+              <div class="yn-group">
+                <label class="yn-option"><input type="radio" name="promiseReply" value="是" /> 是</label>
+                <label class="yn-option"><input type="radio" name="promiseReply" value="否" /> 否</label>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="section-title">基本資料</h2>
+
           <div class="form-group">
-            <label for="buyerName">購買人姓名<span class="required">*</span></label>
-            <input type="text" id="buyerName" class="form-control" placeholder="請輸入真實姓名" required />
+            <label for="buyerName">姓名<span class="required">*</span></label>
+            <input type="text" id="buyerName" class="form-control" required />
           </div>
 
           <div class="form-group">
-            <label for="buyerPhone">聯絡電話<span class="required">*</span></label>
-            <input type="tel" id="buyerPhone" class="form-control" placeholder="例如：0912345678" required />
+            <label for="buyerPhone">手機<span class="required">*</span></label>
+            <input type="tel" id="buyerPhone" class="form-control" required />
           </div>
 
           <div class="form-group">
-            <label for="buyerEmail">電子信箱<span class="required">*</span></label>
-            <input type="email" id="buyerEmail" class="form-control" placeholder="請確認為正確電子郵件" required />
+            <label for="buyerEmail">Email<span class="required">*</span></label>
+            <input type="email" id="buyerEmail" class="form-control" required />
           </div>
 
           <div class="form-group">
-            <label for="ticketQty">購買張數（每張 $1,699）<span class="required">*</span></label>
-            <input type="number" id="ticketQty" class="form-control" min="1" max="100" value="1" required />
-          </div>
-
-          <div class="form-group">
-            <label for="note">備註（取票方式 / 其他需求）</label>
-            <textarea id="note" class="form-control" placeholder="可填寫偏好面交、寄送或聯繫時段"></textarea>
+            <label for="ticketQty">希望購買張數<span class="required">*</span></label>
+            <select id="ticketQty" class="form-control" required>
+              <option value="1" selected>1 張</option>
+              <option value="2">2 張</option>
+              <option value="3">3 張</option>
+              <option value="4">4 張</option>
+              <option value="5">5 張</option>
+              <option value="6">6 張</option>
+              <option value="7">7 張</option>
+              <option value="8">8 張</option>
+              <option value="9">9 張</option>
+            </select>
           </div>
 
           <div class="summary-box">
-            <span>預估總金額</span>
+            <span>預估總金額（每張 $1,699）</span>
             <span class="total-amount" id="total-amount">$1,699</span>
           </div>
 
@@ -932,7 +969,7 @@
       <div class="card success-box">
         <div class="success-icon">✓</div>
         <h3>登記完成</h3>
-        <p id="success-detail">我們已收到您的團購登記，後續會盡快與您聯繫匯款與取票事宜。</p>
+        <p id="success-detail">我們已收到您的團購登記，後續會盡快與您聯繫匯款與寄票事宜。</p>
         <button type="button" class="btn-primary" onclick="resetAndBack()">返回首頁</button>
       </div>
     </section>
@@ -1018,16 +1055,27 @@
     }
 
     // 金額即時計算
-    const qtyInput = document.getElementById('ticketQty');
+    const qtySelect = document.getElementById('ticketQty');
     const totalEl = document.getElementById('total-amount');
 
     function updateTotal() {
-      const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+      const qty = Math.min(9, Math.max(1, parseInt(qtySelect.value, 10) || 1));
       const total = qty * UNIT_PRICE;
       totalEl.textContent = `$${total.toLocaleString('zh-TW')}`;
     }
 
-    qtyInput.addEventListener('input', updateTotal);
+    qtySelect.addEventListener('change', updateTotal);
+
+    function getRadioValue(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : '';
+    }
+
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.style.display = 'block';
+      errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 
     // 表單送出
     const form = document.getElementById('order-form');
@@ -1039,39 +1087,52 @@
       errorEl.style.display = 'none';
       errorEl.textContent = '';
 
-      const name = document.getElementById('buyerName').value.trim();
-      const phone = document.getElementById('buyerPhone').value.trim();
-      const email = document.getElementById('buyerEmail').value.trim();
-      const qty = parseInt(qtyInput.value, 10);
-      const note = document.getElementById('note').value.trim();
+      const agreeNotice = getRadioValue('agreeNotice');
+      const agreeNoResell = getRadioValue('agreeNoResell');
+      const agreeCourtesy = getRadioValue('agreeCourtesy');
+      const knowTu = getRadioValue('knowTu');
+      const promiseReply = getRadioValue('promiseReply');
 
-      if (!name) {
-        showError('請填寫購買人姓名。');
+      const answers = [agreeNotice, agreeNoResell, agreeCourtesy, knowTu, promiseReply];
+      if (answers.some((v) => v !== '是')) {
+        showError('確認購買須知');
         return;
       }
-      if (!phone || !/^[0-9+\-\s]{7,20}$/.test(phone)) {
-        showError('請填寫正確的聯絡電話。');
+
+      const name = document.getElementById('buyerName').value.trim();
+      const phoneRaw = document.getElementById('buyerPhone').value.trim();
+      const phoneDigits = phoneRaw.replace(/[\s\-]/g, '');
+      const email = document.getElementById('buyerEmail').value.trim();
+      const quantity = parseInt(qtySelect.value, 10);
+
+      if (!name) {
+        showError('請填寫姓名。');
+        return;
+      }
+      if (!/^09\d{8}$/.test(phoneDigits)) {
+        showError('請填寫正確的手機號碼。');
         return;
       }
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showError('請填寫正確的電子信箱。');
+        showError('請填寫正確的 Email。');
         return;
       }
-      if (!qty || qty < 1) {
-        showError('購買張數至少為 1 張。');
+      if (!quantity || quantity < 1 || quantity > 9) {
+        showError('請選擇購買張數（1～9 張）。');
         return;
       }
 
-      const total = qty * UNIT_PRICE;
+      const total = quantity * UNIT_PRICE;
       const payload = {
+        agreeNotice,
+        agreeNoResell,
+        agreeCourtesy,
+        knowTu,
+        promiseReply,
         name,
-        phone,
+        phone: phoneDigits,
         email,
-        qty,
-        unitPrice: UNIT_PRICE,
-        total,
-        note,
-        submittedAt: new Date().toISOString()
+        quantity
       };
 
       submitBtn.disabled = true;
@@ -1086,9 +1147,9 @@
         });
 
         document.getElementById('success-detail').textContent =
-          `${name} 您好，已登記 ${qty} 張住宿券（預估總金額 $${total.toLocaleString('zh-TW')}），後續會盡快與您聯繫確認。`;
+          `${name} 您好，已登記 ${quantity} 張住宿券（預估總金額 $${total.toLocaleString('zh-TW')}），預計於 1 月中旬陸續寄出並以電子郵件告知。`;
         form.reset();
-        qtyInput.value = 1;
+        qtySelect.value = '1';
         updateTotal();
         goStep(3);
       } catch (err) {
@@ -1098,11 +1159,6 @@
         submitBtn.textContent = '確認送出登記';
       }
     });
-
-    function showError(msg) {
-      errorEl.textContent = msg;
-      errorEl.style.display = 'block';
-    }
 
     function resetAndBack() {
       goStep(1);
