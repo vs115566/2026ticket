@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>承億聯合住宿券登記</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #2a2927;
+      --muted: #6c6963;
+      --accent: #3c342d;
+      --accent-soft: #ece7de;
+      --border: #dfd9ce;
+      --error: #b93829;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* 進程條 */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .step {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      padding: 6px 4px;
+      border-radius: 10px;
+    }
+    .step.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Banner */
+    .banner {
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4a4037, #26211c);
+      color: #fff;
+      padding: 28px 20px;
+      margin-bottom: 18px;
+    }
+    .banner h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .banner p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+
+    /* 五館 Tag */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tag.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* 4:3 圖片雙格 */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .photo-box {
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--accent-soft);
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 飯店資訊＋電話地址 */
+    .hotel-box {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .hotel-box h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .hotel-box .desc { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+    .meta-list {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meta-label { color: var(--muted); min-width: 48px; }
+    .meta-row a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    /* 二進表單 */
+    .notice {
+      background: var(--bg);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .field { margin-bottom: 18px; }
+    .field-label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; }
+    .yn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .yn-btn {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .yn-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    .btn {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--accent-soft); color: var(--accent); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .err { color: var(--error); font-size: 0.9rem; margin-top: 10px; min-height: 1.2em; }
+
+    /* 三進聯絡區 */
+    .contact-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--bg);
+      margin: 18px 0;
+    }
+    .contact-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .contact-box p { margin: 0 0 14px; font-size: 0.92rem; color: var(--muted); }
+
+    @media (max-width: 600px) {
+      .photo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="stepper" aria-label="登記進程">
+      <div class="step active" id="step-1">1. 飯店介紹</div>
+      <div class="step" id="step-2">2. 票券登記</div>
+      <div class="step" id="step-3">3. 完成登記</div>
+    </nav>
+
+    <!-- 一進 -->
+    <section class="page active" id="page-1">
+      <div class="card">
+        <div class="banner">
+          <h1>承億聯合住宿券登記</h1>
+          <p>先認識五館亮點與聯絡資訊，再到下一步填寫登記</p>
+        </div>
+
+        <div class="tags" id="hotel-tags"></div>
+        <div class="photo-grid" id="hotel-photos"></div>
+
+        <div class="hotel-box">
+          <h2 id="hotel-name"></h2>
+          <p class="desc" id="hotel-desc"></p>
+          <div class="meta-list">
+            <div class="meta-row"><span class="meta-label">電話</span><a id="hotel-phone" href="#"></a></div>
+            <div class="meta-row"><span class="meta-label">地址</span><span id="hotel-address"></span></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button" onclick="goStep(2)">下一步：填寫購買登記</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二進 -->
+    <section class="page" id="page-2">
+      <div class="card">
+        <div class="notice">
+          <strong>票券說明</strong><br />
+          這裡放你的票券內容、使用期限、核銷規則與匯款說明。登記送出後將由主揪人工私訊確認。
+        </div>
+
+        <form id="order-form" novalidate>
+          <div class="field">
+            <span class="field-label">你是否認識凃仔 *</span>
+            <div class="yn-group" data-name="knowTu">
+              <button type="button" class="yn-btn" data-val="是">是</button>
+              <button type="button" class="yn-btn" data-val="否">否</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">我保證會按時付款，絕對不會讓主揪聯絡不到人，肯定會在半天內回覆訊息或留言 *</span>
+            <div class="yn-group" data-name="promiseReply">
+              <button type="button" class="yn-btn" data-val="是">是</button>
+              <button type="button" class="yn-btn" data-val="否">否</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="name">姓名 *</label>
+            <input id="name" name="name" type="text" required placeholder="請輸入大名" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="phone">手機 *（需為 09 開頭共 10 碼）</label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="09xxxxxxxx" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="quantity">希望購買張數 *</label>
+            <select id="quantity" name="quantity" required>
+              <option value="">請選擇張數</option>
+              <option value="1">1 張</option>
+              <option value="2">2 張</option>
+              <option value="3">3 張</option>
+              <option value="4">4 張</option>
+              <option value="5">5 張</option>
+              <option value="6">6 張</option>
+              <option value="7">7 張</option>
+              <option value="8">8 張</option>
+              <option value="9">9 張</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+
+          <div class="err" id="form-err"></div>
+
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" onclick="goStep(1)">上一頁</button>
+            <button class="btn btn-primary" type="submit" id="submit-btn">送出登記</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 三進 -->
+    <section class="page" id="page-3">
+      <div class="card">
+        <h2>已完成登記</h2>
+        <p>感謝你的填寫！請留意訊息通知，我會盡快與你聯繫確認付款與票券細節。</p>
+
+        <div class="contact-box">
+          <h3>直接加 LINE 聯繫</h3>
+          <p>加好友後請主動傳一句「已登記＋姓名」，避免訊息被擋在陌生訊息外。</p>
+          <a class="btn btn-primary" href="https://line.me/ti/p/mtULF2PP_0" target="_blank" rel="noopener">加入 LINE 好友</a>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" onclick="resetAll()">回到第一頁</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzbRLdkeScDEP984Zd_Jls5ZSPHpgYiTlw0TeQmQlswwvInmZmRHgNEfeYcszzFvPeR/exec';
+
+    const HOTELS = [
+      {
+        name: '承億酒店',
+        desc: '特色介紹占位文字，後續可補上高空景觀與館內亮點。',
+        phone: '07-333-3999',
+        address: '高雄市前鎮區林森四路189號',
+        photos: ['', '']
+      },
+      {
+        name: '桃城茶樣子',
+        desc: '特色介紹占位文字，後續可補上茶文化主題與頂樓泳池亮點。',
+        phone: '05-228-0555',
+        address: '嘉義市東區忠孝路516號',
+        photos: ['', '']
+      },
+      {
+        name: '潭日月',
+        desc: '特色介紹占位文字，後續可補上湖景視野與靜謐度假亮點。',
+        phone: '049-285-5511',
+        address: '南投縣魚池鄉中正路298號',
+        photos: ['', '']
+      },
+      {
+        name: '淡水吹風',
+        desc: '特色介紹占位文字，後續可補上港灣海風與慢旅氛圍亮點。',
+        phone: '02-2805-1212',
+        address: '新北市淡水區中正路一段2號',
+        photos: ['', '']
+      },
+      {
+        name: '花蓮山知道',
+        desc: '特色介紹占位文字，後續可補上山林旅宿與自然節奏亮點。',
+        phone: '03-833-3838',
+        address: '花蓮縣花蓮市國聯一路101號',
+        photos: ['', '']
+      }
+    ];
+
+    const state = { knowTu: '', promiseReply: '' };
+    let activeHotel = 0;
+
+    function renderHotels() {
+      const tagsEl = document.getElementById('hotel-tags');
+      tagsEl.innerHTML = HOTELS.map((h, i) =>
+        `<button type="button" class="tag ${i === activeHotel ? 'active' : ''}" onclick="selectHotel(${i})">${h.name}</button>`
+      ).join('');
+
+      const h = HOTELS[activeHotel];
+      document.getElementById('hotel-photos').innerHTML = h.photos.map((url, idx) =>
+        url
+          ? `<div class="photo-box"><img src="${url}" alt="${h.name} 圖片 ${idx + 1}" /></div>`
+          : `<div class="photo-box">4:3 圖片占位 ${idx + 1}</div>`
+      ).join('');
+
+      document.getElementById('hotel-name').textContent = h.name;
+      document.getElementById('hotel-desc').textContent = h.desc;
+      const phoneEl = document.getElementById('hotel-phone');
+      phoneEl.textContent = h.phone;
+      phoneEl.href = `tel:${h.phone.replace(/[^0-9+]/g, '')}`;
+      document.getElementById('hotel-address').textContent = h.address;
+    }
+
+    function selectHotel(index) {
+      activeHotel = index;
+      renderHotels();
+    }
+
+    function goStep(step) {
+      document.querySelectorAll('.page').forEach((p, i) => p.classList.toggle('active', i === step - 1));
+      document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('active', i === step - 1));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.yn-group').forEach((group) => {
+      const key = group.dataset.name;
+      group.querySelectorAll('.yn-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state[key] = btn.dataset.val;
+          group.querySelectorAll('.yn-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+    });
+
+    document.getElementById('order-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('form-err');
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const quantity = document.getElementById('quantity').value;
+
+      if (!state.knowTu) return (errEl.textContent = '請選擇是否認識凃仔。');
+      if (!state.promiseReply) return (errEl.textContent = '請選擇付款與回覆承諾。');
+      if (!name) return (errEl.textContent = '請填寫姓名。');
+      if (!/^09\d{8}$/.test(phone)) return (errEl.textContent = '手機號碼需為 09 開頭且共 10 碼數字。');
+      if (!quantity) return (errEl.textContent = '請選擇希望購買張數。');
+
+      errEl.textContent = '';
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = '送出中...';
+
+      try {
+        await fetch(GAS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            knowTu: state.knowTu,
+            promiseReply: state.promiseReply,
+            name,
+            phone,
+            quantity
+          })
+        });
+        goStep(3);
+      } catch (err) {
+        errEl.textContent = '送出失敗，請稍後再試。';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送出登記';
+      }
+    });
+
+    function resetAll() {
+      state.knowTu = '';
+      state.promiseReply = '';
+      document.querySelectorAll('.yn-btn').forEach((b) => b.classList.remove('active'));
+      document.getElementById('order-form').reset();
+      document.getElementById('form-err').textContent = '';
+      goStep(1);
+    }
+
+    renderHotels();
+  </script>
+</body>
+</html>
