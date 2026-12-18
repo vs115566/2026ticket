@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>承億聯合住宿券登記</title>
+  <title>凃a住宿券團購</title>
   <style>
     :root {
       --bg: #f6f4ef;
       --card: #ffffff;
       --text: #2a2927;
       --muted: #6c6963;
-      --accent: #3c342d;
+      --accent: #7a5233;
+      --accent-dark: #3c342d;
       --accent-soft: #ece7de;
       --border: #dfd9ce;
+      --table-bg: #faf7f2;
+      --table-line: #e5dccb;
       --error: #b93829;
     }
 
@@ -26,7 +29,7 @@
     }
 
     .wrap {
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 20px 16px 56px;
     }
@@ -51,7 +54,7 @@
     }
     .step.active {
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-dark);
       font-weight: 700;
     }
 
@@ -66,19 +69,20 @@
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
     }
 
-    /* Banner */
+    /* Banner（寬扁比例，適合置頂） */
     .banner {
       border-radius: 14px;
       overflow: hidden;
       background: linear-gradient(135deg, #4a4037, #26211c);
       color: #fff;
-      padding: 28px 20px;
-      margin-bottom: 18px;
+      padding: 36px 22px;
+      margin-bottom: 20px;
+      text-align: center;
     }
-    .banner h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .banner h1 { margin: 0 0 8px; font-size: 1.55rem; letter-spacing: 0.04em; }
     .banner p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
 
-    /* 五館 Tag */
+    /* 第一區：五館 Tag */
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -95,9 +99,9 @@
       cursor: pointer;
     }
     .tag.active {
-      background: var(--accent);
+      background: var(--accent-dark);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--accent-dark);
     }
 
     /* 4:3 圖片雙格 */
@@ -130,11 +134,18 @@
     .hotel-box {
       background: var(--bg);
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 20px;
+      padding: 18px 16px;
     }
-    .hotel-box h2 { margin: 0 0 6px; font-size: 1.2rem; }
-    .hotel-box .desc { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+    .hotel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hotel-box h2 { margin: 0; font-size: 1.22rem; }
+    .hotel-stars { color: #b5843d; font-size: 0.95rem; letter-spacing: 0.06em; }
+    .hotel-box .desc { margin: 0 0 14px; color: #4a4540; font-size: 0.95rem; white-space: pre-line; }
     .meta-list {
       border-top: 1px solid var(--border);
       padding-top: 12px;
@@ -143,18 +154,109 @@
       font-size: 0.9rem;
     }
     .meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .meta-label { color: var(--muted); min-width: 48px; }
-    .meta-row a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .meta-label { color: var(--muted); min-width: 44px; }
+    .meta-row a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
 
-    /* 二進表單 */
-    .notice {
-      background: var(--bg);
-      border-left: 4px solid var(--accent);
-      padding: 14px 16px;
+    /* 兩區之間的留白 */
+    .section-gap { height: 28px; }
+
+    /* 第二區：加價說明 / 優惠推薦 Tab */
+    .rate-panel {
+      background: var(--table-bg);
+      border: 1px solid var(--table-line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .rate-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--accent);
       border-radius: 8px;
-      margin-bottom: 20px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .rate-tab {
+      border: none;
+      background: #fff;
+      color: var(--accent);
+      padding: 12px 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rate-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
       font-size: 0.95rem;
     }
+    .rate-table th {
+      text-align: left;
+      color: #7c6b58;
+      font-weight: 500;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--table-line);
+    }
+    .rate-table th:not(:first-child),
+    .rate-table td:not(:first-child) {
+      text-align: right;
+    }
+    .rate-table td {
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--table-line);
+      color: #4f453b;
+      vertical-align: middle;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-weight: 700;
+      color: #2f2822;
+      margin-bottom: 3px;
+    }
+    .b-ok { background: #f2dc9b; }
+    .b-great { background: #e8b88a; }
+    .b-super { background: #e3a79d; }
+    .sub-save {
+      display: block;
+      font-size: 0.85rem;
+      color: #7c6b58;
+    }
+    .rate-notes {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #6f6255;
+      line-height: 1.7;
+    }
+    .rate-notes p { margin: 0; }
+
+    /* 二進：購買須知與表單 */
+    .notice {
+      background: var(--bg);
+      border-left: 4px solid var(--accent-dark);
+      padding: 16px 18px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      font-size: 0.94rem;
+    }
+    .notice strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    .notice ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .notice li { margin-bottom: 6px; }
+    .notice li:last-child { margin-bottom: 0; }
+
     .field { margin-bottom: 18px; }
     .field-label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; }
     .yn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -167,9 +269,9 @@
       cursor: pointer;
     }
     .yn-btn.active {
-      background: var(--accent);
+      background: var(--accent-dark);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--accent-dark);
     }
     input, select {
       width: 100%;
@@ -180,7 +282,7 @@
       background: #fff;
     }
 
-    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    .actions { display: flex; gap: 10px; margin-top: 22px; }
     .btn {
       flex: 1;
       padding: 13px 16px;
@@ -193,11 +295,17 @@
       text-decoration: none;
       display: inline-block;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: var(--accent-soft); color: var(--accent); }
+    .btn-primary { background: var(--accent-dark); color: #fff; }
+    .btn-secondary { background: var(--accent-soft); color: var(--accent-dark); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .err { color: var(--error); font-size: 0.9rem; margin-top: 10px; min-height: 1.2em; }
+    .err {
+      color: var(--error);
+      font-size: 0.92rem;
+      margin-top: 10px;
+      min-height: 1.2em;
+      font-weight: 600;
+    }
 
     /* 三進聯絡區 */
     .contact-box {
@@ -226,20 +334,56 @@
     <!-- 一進 -->
     <section class="page active" id="page-1">
       <div class="card">
+        <!-- 最上方 Banner -->
         <div class="banner">
-          <h1>承億聯合住宿券登記</h1>
-          <p>先認識五館亮點與聯絡資訊，再到下一步填寫登記</p>
+          <h1>凃a住宿券團購</h1>
+          <p>先看五館介紹、加價與優惠差額，再前往下一步填寫登記</p>
         </div>
 
+        <!-- 第一區 Tab：五館 -->
         <div class="tags" id="hotel-tags"></div>
         <div class="photo-grid" id="hotel-photos"></div>
 
         <div class="hotel-box">
-          <h2 id="hotel-name"></h2>
+          <div class="hotel-header">
+            <h2 id="hotel-name"></h2>
+            <span class="hotel-stars" id="hotel-stars"></span>
+          </div>
           <p class="desc" id="hotel-desc"></p>
           <div class="meta-list">
             <div class="meta-row"><span class="meta-label">電話</span><a id="hotel-phone" href="#"></a></div>
             <div class="meta-row"><span class="meta-label">地址</span><span id="hotel-address"></span></div>
+          </div>
+        </div>
+
+        <!-- 留白 -->
+        <div class="section-gap"></div>
+
+        <!-- 第二區 Tab：加價說明 / 優惠推薦 -->
+        <div class="rate-panel">
+          <div class="rate-tabs" role="tablist">
+            <button type="button" class="rate-tab active" data-rate="addon" onclick="selectRateTab('addon')">加價說明</button>
+            <button type="button" class="rate-tab" data-rate="promo" onclick="selectRateTab('promo')">優惠推薦</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th>館別</th>
+                  <th>平日</th>
+                  <th>旺日</th>
+                  <th>假日</th>
+                </tr>
+              </thead>
+              <tbody id="rate-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="rate-notes">
+            <p>※推薦欄位之優惠差額，依官網早鳥價比較</p>
+            <p>※各日期定義請參考承億文旅平假日定義、高雄承億酒店平假日定義。</p>
+            <p>※暑假、連假價格另計，春節不適用。</p>
           </div>
         </div>
 
@@ -253,13 +397,42 @@
     <section class="page" id="page-2">
       <div class="card">
         <div class="notice">
-          <strong>票券說明</strong><br />
-          這裡放你的票券內容、使用期限、核銷規則與匯款說明。登記送出後將由主揪人工私訊確認。
+          <strong>購買須知</strong>
+          <ul>
+            <li>本頁面非承億官方網站，僅利於賣方收集訂單用</li>
+            <li>票券為員工優惠券，僅內部發售，恕無法提供發票或統編</li>
+            <li>票券有限額，匯款下單後不等於交易成立，若最終未取得足夠票源以供購買，將退款回原帳戶</li>
+            <li>賣方順利取得票券後，預計於 1 月中旬陸續寄出，屆時將以電子郵件告知</li>
+          </ul>
         </div>
 
         <form id="order-form" novalidate>
           <div class="field">
-            <span class="field-label">你是否認識凃仔 *</span>
+            <span class="field-label">1. 我已閱讀購買須知與加價說明，並同意賣方為了對帳、寄送及聯絡使用等資料 *</span>
+            <div class="yn-group" data-name="agreeNotice">
+              <button type="button" class="yn-btn" data-val="是">是</button>
+              <button type="button" class="yn-btn" data-val="否">否</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">2. 我了解此票券為「員工優惠券」，故不得轉賣與退票，並會依個人使用習慣評估購買張數 *</span>
+            <div class="yn-group" data-name="agreeNoResell">
+              <button type="button" class="yn-btn" data-val="是">是</button>
+              <button type="button" class="yn-btn" data-val="否">否</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">3. 我了解持有票券即為員工之「親眷好友」，若訂房、入住有任何疑慮，會保持耐心與飯店方溝通，避免發生衝突與糾紛 *</span>
+            <div class="yn-group" data-name="agreeCourtesy">
+              <button type="button" class="yn-btn" data-val="是">是</button>
+              <button type="button" class="yn-btn" data-val="否">否</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">4. 我保證我認識凃a，所以我可以買票券 *</span>
             <div class="yn-group" data-name="knowTu">
               <button type="button" class="yn-btn" data-val="是">是</button>
               <button type="button" class="yn-btn" data-val="否">否</button>
@@ -267,7 +440,7 @@
           </div>
 
           <div class="field">
-            <span class="field-label">我保證會按時付款，絕對不會讓主揪聯絡不到人，肯定會在半天內回覆訊息或留言 *</span>
+            <span class="field-label">5. 我會按時付款，並會在半天內回覆訊息或留言 *</span>
             <div class="yn-group" data-name="promiseReply">
               <button type="button" class="yn-btn" data-val="是">是</button>
               <button type="button" class="yn-btn" data-val="否">否</button>
@@ -276,12 +449,17 @@
 
           <div class="field">
             <label class="field-label" for="name">姓名 *</label>
-            <input id="name" name="name" type="text" required placeholder="請輸入大名" />
+            <input id="name" name="name" type="text" required placeholder="請輸入姓名" />
           </div>
 
           <div class="field">
-            <label class="field-label" for="phone">手機 *（需為 09 開頭共 10 碼）</label>
-            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="09xxxxxxxx" />
+            <label class="field-label" for="phone">手機 *</label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="請輸入手機號碼" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="email">Email *</label>
+            <input id="email" name="email" type="email" required placeholder="請輸入電子郵件" />
           </div>
 
           <div class="field">
@@ -336,43 +514,97 @@
     const HOTELS = [
       {
         name: '承億酒店',
-        desc: '特色介紹占位文字，後續可補上高空景觀與館內亮點。',
+        stars: '★★★★★',
+        desc: '亞洲唯一圖書館共構五星酒店，座落亞洲新灣區內，擁絕美高空懸眺泳池。\n拍照打卡，你就是 IG 上最ㄅㄧㄤˋ的靚仔！',
         phone: '07-333-3999',
         address: '高雄市前鎮區林森四路189號',
         photos: ['', '']
       },
       {
         name: '桃城茶樣子',
-        desc: '特色介紹占位文字，後續可補上茶文化主題與頂樓泳池亮點。',
+        stars: '★★★★☆',
+        desc: '全台最美飯店得主，世界首座以阿里山高山茶為題的旅店，在以 24 節氣為名的客房透過五感（聞到、聽到、看到、喝到、觸感）感受茶。\n泳池還沒修好，有在努力了，敬請期待。',
         phone: '05-228-0555',
         address: '嘉義市東區忠孝路516號',
         photos: ['', '']
       },
       {
         name: '潭日月',
-        desc: '特色介紹占位文字，後續可補上湖景視野與靜謐度假亮點。',
-        phone: '049-285-5511',
-        address: '南投縣魚池鄉中正路298號',
+        stars: '★★★★☆',
+        desc: '文風武格、東方書院主題。\n全台最美飯店得主，湖景第一排、文武廟好鄰居，擁有湖景早餐、湖景咖啡廳與湖景酒吧。用票直接入住，但更推薦加點小錢，仁山行政房。',
+        phone: '049-285-5366',
+        address: '南投縣魚池鄉中正路58號',
         photos: ['', '']
       },
       {
         name: '淡水吹風',
-        desc: '特色介紹占位文字，後續可補上港灣海風與慢旅氛圍亮點。',
+        stars: '★★★☆☆',
+        desc: '以馬偕博士的時光寄旅為主題，緊鄰淡江大橋及漁人碼頭輕軌站，北海岸旅遊第一首選。\n提醒淡水離台北市車程約 40–60 分鐘，不推薦要去台北市區遊玩的人使用。',
         phone: '02-2805-1212',
-        address: '新北市淡水區中正路一段2號',
+        address: '新北市淡水區沙崙路27號',
         photos: ['', '']
       },
       {
         name: '花蓮山知道',
-        desc: '特色介紹占位文字，後續可補上山林旅宿與自然節奏亮點。',
-        phone: '03-833-3838',
-        address: '花蓮縣花蓮市國聯一路101號',
+        stars: '★★★☆☆',
+        desc: '高山大海原石文化主題，花蓮火車站斜對面步行 3 分鐘抵達，上述所有分館交通便利之最。',
+        phone: '03-8333-111',
+        address: '花蓮縣花蓮市國聯里國聯一路39號',
         photos: ['', '']
       }
     ];
 
-    const state = { knowTu: '', promiseReply: '' };
+    const RATE_DATA = {
+      addon: [
+        { hotel: '淡水吹風', weekday: '憑券入住', peak: '憑券入住', weekend: '憑券入住' },
+        { hotel: '花蓮山知道', weekday: '憑券入住', peak: '憑券入住', weekend: '憑券入住' },
+        { hotel: '嘉義桃城茶樣子', weekday: '憑券入住', peak: '+400', weekend: '+1,500' },
+        { hotel: '南投潭日月', weekday: '憑券入住', peak: '+800', weekend: '+1,500' },
+        { hotel: '高雄承億酒店', weekday: '+2,500', peak: '+3,000', weekend: '+4,000' }
+      ],
+      promo: [
+        {
+          hotel: '淡水吹風',
+          weekday: '普通',
+          peak: '普通',
+          weekend: '<span class="badge b-ok">划算</span><span class="sub-save">省約1,100</span>'
+        },
+        {
+          hotel: '花蓮山知道',
+          weekday: '普通',
+          peak: '普通',
+          weekend: '<span class="badge b-ok">划算</span><span class="sub-save">省約1,200</span>'
+        },
+        {
+          hotel: '嘉義桃城茶樣子',
+          weekday: '<span class="badge b-ok">划算</span><span class="sub-save">省約1,100</span>',
+          peak: '<span class="badge b-ok">划算</span><span class="sub-save">省約1,400</span>',
+          weekend: '<span class="badge b-great">很划算</span><span class="sub-save">省約2,000</span>'
+        },
+        {
+          hotel: '南投潭日月',
+          weekday: '<span class="badge b-great">很划算</span><span class="sub-save">省約2,200</span>',
+          peak: '<span class="badge b-great">很划算</span><span class="sub-save">省約1,800</span>',
+          weekend: '<span class="badge b-super">超划算</span><span class="sub-save">省約2,500</span>'
+        },
+        {
+          hotel: '高雄承億酒店',
+          weekday: '<span class="badge b-great">很划算</span><span class="sub-save">省約2,400</span>',
+          peak: '<span class="badge b-super">超划算</span><span class="sub-save">省約2,700</span>',
+          weekend: '<span class="badge b-super">超划算</span><span class="sub-save">省約3,200</span>'
+        }
+      ]
+    };
+
+    const state = {
+      agreeNotice: '',
+      agreeNoResell: '',
+      agreeCourtesy: '',
+      knowTu: '',
+      promiseReply: ''
+    };
     let activeHotel = 0;
+    let activeRate = 'addon';
 
     function renderHotels() {
       const tagsEl = document.getElementById('hotel-tags');
@@ -388,6 +620,7 @@
       ).join('');
 
       document.getElementById('hotel-name').textContent = h.name;
+      document.getElementById('hotel-stars').textContent = h.stars;
       document.getElementById('hotel-desc').textContent = h.desc;
       const phoneEl = document.getElementById('hotel-phone');
       phoneEl.textContent = h.phone;
@@ -395,9 +628,29 @@
       document.getElementById('hotel-address').textContent = h.address;
     }
 
+    function renderRates() {
+      document.querySelectorAll('.rate-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.rate === activeRate);
+      });
+      const rows = RATE_DATA[activeRate] || [];
+      document.getElementById('rate-tbody').innerHTML = rows.map((r) =>
+        `<tr>
+          <td>${r.hotel}</td>
+          <td>${r.weekday}</td>
+          <td>${r.peak}</td>
+          <td>${r.weekend}</td>
+        </tr>`
+      ).join('');
+    }
+
     function selectHotel(index) {
       activeHotel = index;
       renderHotels();
+    }
+
+    function selectRateTab(tab) {
+      activeRate = tab;
+      renderRates();
     }
 
     function goStep(step) {
@@ -421,12 +674,22 @@
       const errEl = document.getElementById('form-err');
       const name = document.getElementById('name').value.trim();
       const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
       const quantity = document.getElementById('quantity').value;
 
-      if (!state.knowTu) return (errEl.textContent = '請選擇是否認識凃仔。');
-      if (!state.promiseReply) return (errEl.textContent = '請選擇付款與回覆承諾。');
+      const allYes =
+        state.agreeNotice === '是' &&
+        state.agreeNoResell === '是' &&
+        state.agreeCourtesy === '是' &&
+        state.knowTu === '是' &&
+        state.promiseReply === '是';
+
+      if (!allYes) {
+        return (errEl.textContent = '請仔細閱讀購買須知，避免喪失個人權益哦');
+      }
       if (!name) return (errEl.textContent = '請填寫姓名。');
-      if (!/^09\d{8}$/.test(phone)) return (errEl.textContent = '手機號碼需為 09 開頭且共 10 碼數字。');
+      if (!/^09\d{8}$/.test(phone)) return (errEl.textContent = '請輸入正確的手機號碼。');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (errEl.textContent = '請輸入正確的 Email 格式。');
       if (!quantity) return (errEl.textContent = '請選擇希望購買張數。');
 
       errEl.textContent = '';
@@ -440,10 +703,14 @@
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
+            agreeNotice: state.agreeNotice,
+            agreeNoResell: state.agreeNoResell,
+            agreeCourtesy: state.agreeCourtesy,
             knowTu: state.knowTu,
             promiseReply: state.promiseReply,
             name,
             phone,
+            email,
             quantity
           })
         });
@@ -457,8 +724,7 @@
     });
 
     function resetAll() {
-      state.knowTu = '';
-      state.promiseReply = '';
+      Object.keys(state).forEach((k) => (state[k] = ''));
       document.querySelectorAll('.yn-btn').forEach((b) => b.classList.remove('active'));
       document.getElementById('order-form').reset();
       document.getElementById('form-err').textContent = '';
@@ -466,6 +732,7 @@
     }
 
     renderHotels();
+    renderRates();
   </script>
 </body>
 </html>
