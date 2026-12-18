@@ -6,16 +6,16 @@
   <title>凃a住宿券團購</title>
   <style>
     :root {
-      --bg: #f6f4ef;
+      --bg: #f4f7fa;
       --card: #ffffff;
-      --text: #2a2927;
-      --muted: #6c6963;
-      --accent: #7a5233;
-      --accent-dark: #3c342d;
-      --accent-soft: #ece7de;
-      --border: #dfd9ce;
-      --table-bg: #faf7f2;
-      --table-line: #e5dccb;
+      --text: #163253;
+      --muted: #5b6f85;
+      --navy: #163253;
+      --navy-dark: #0f233b;
+      --navy-soft: #e8eef5;
+      --border: #d5dfea;
+      --table-bg: #f8fafc;
+      --table-line: #dce5ef;
       --error: #b93829;
     }
 
@@ -29,34 +29,13 @@
     }
 
     .wrap {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 20px 16px 56px;
     }
 
-    /* 進程條 */
-    .stepper {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 18px;
-    }
-    .step {
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--muted);
-      padding: 6px 4px;
-      border-radius: 10px;
-    }
-    .step.active {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-weight: 700;
-    }
+    /* 進程條：依需求隱藏，保留結構 */
+    .stepper { display: none; }
 
     .page { display: none; }
     .page.active { display: block; }
@@ -66,21 +45,83 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 22px 20px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 10px 28px rgba(22, 50, 83, 0.05);
     }
 
-    /* Banner（寬扁比例，適合置頂） */
-    .banner {
+    /* 16:9 雙頁輪播 Banner（純圖片占位，無文字） */
+    .carousel {
+      position: relative;
+      aspect-ratio: 16 / 9;
       border-radius: 14px;
       overflow: hidden;
-      background: linear-gradient(135deg, #4a4037, #26211c);
-      color: #fff;
-      padding: 36px 22px;
+      background: var(--navy);
+      border: 1px solid var(--border);
       margin-bottom: 20px;
-      text-align: center;
+      user-select: none;
     }
-    .banner h1 { margin: 0 0 8px; font-size: 1.55rem; letter-spacing: 0.04em; }
-    .banner p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.35s ease;
+    }
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #163253 0%, #274c77 100%);
+      color: #eef4fa;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(15, 35, 59, 0.65);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+    .carousel-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+    }
+    .dot.active {
+      width: 22px;
+      background: #ffffff;
+    }
 
     /* 第一區：五館 Tag */
     .tags {
@@ -92,16 +133,17 @@
     .tag {
       border: 1px solid var(--border);
       background: #fff;
-      color: var(--text);
+      color: var(--navy);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
     }
     .tag.active {
-      background: var(--accent-dark);
+      background: var(--navy);
       color: #fff;
-      border-color: var(--accent-dark);
+      border-color: var(--navy);
     }
 
     /* 4:3 圖片雙格 */
@@ -115,8 +157,8 @@
       aspect-ratio: 4 / 3;
       border-radius: 12px;
       overflow: hidden;
-      background: var(--accent-soft);
-      border: 1px dashed var(--border);
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -132,7 +174,8 @@
 
     /* 飯店資訊＋電話地址 */
     .hotel-box {
-      background: var(--bg);
+      background: var(--table-bg);
+      border: 1px solid var(--table-line);
       border-radius: 14px;
       padding: 18px 16px;
     }
@@ -143,11 +186,16 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .hotel-box h2 { margin: 0; font-size: 1.22rem; }
-    .hotel-stars { color: #b5843d; font-size: 0.95rem; letter-spacing: 0.06em; }
-    .hotel-box .desc { margin: 0 0 14px; color: #4a4540; font-size: 0.95rem; white-space: pre-line; }
+    .hotel-box h2 { margin: 0; font-size: 1.22rem; color: var(--navy); }
+    .hotel-stars { color: #2b6cb0; font-size: 0.95rem; letter-spacing: 0.06em; }
+    .hotel-box .desc {
+      margin: 0 0 14px;
+      color: #2f4660;
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
     .meta-list {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--table-line);
       padding-top: 12px;
       display: grid;
       gap: 6px;
@@ -155,10 +203,10 @@
     }
     .meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .meta-label { color: var(--muted); min-width: 44px; }
-    .meta-row a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+    .meta-row a { color: var(--navy); text-decoration: none; font-weight: 700; }
 
     /* 兩區之間的留白 */
-    .section-gap { height: 28px; }
+    .section-gap { height: 32px; }
 
     /* 第二區：加價說明 / 優惠推薦 Tab */
     .rate-panel {
@@ -170,7 +218,7 @@
     .rate-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border: 1px solid var(--accent);
+      border: 1px solid var(--navy);
       border-radius: 8px;
       overflow: hidden;
       margin-bottom: 16px;
@@ -178,14 +226,14 @@
     .rate-tab {
       border: none;
       background: #fff;
-      color: var(--accent);
+      color: var(--navy);
       padding: 12px 10px;
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
     }
     .rate-tab.active {
-      background: var(--accent);
+      background: var(--navy);
       color: #fff;
     }
     .table-wrap { overflow-x: auto; }
@@ -197,8 +245,8 @@
     }
     .rate-table th {
       text-align: left;
-      color: #7c6b58;
-      font-weight: 500;
+      color: var(--muted);
+      font-weight: 600;
       padding: 10px 8px;
       border-bottom: 1px solid var(--table-line);
     }
@@ -209,37 +257,37 @@
     .rate-table td {
       padding: 14px 8px;
       border-bottom: 1px solid var(--table-line);
-      color: #4f453b;
+      color: var(--navy);
       vertical-align: middle;
     }
     .badge {
       display: inline-block;
       padding: 1px 6px;
-      border-radius: 3px;
+      border-radius: 4px;
       font-weight: 700;
-      color: #2f2822;
+      color: var(--navy-dark);
       margin-bottom: 3px;
     }
-    .b-ok { background: #f2dc9b; }
-    .b-great { background: #e8b88a; }
-    .b-super { background: #e3a79d; }
+    .b-ok { background: #dcebfa; }
+    .b-great { background: #bcd7f2; }
+    .b-super { background: #9bc3ea; }
     .sub-save {
       display: block;
       font-size: 0.85rem;
-      color: #7c6b58;
+      color: var(--muted);
     }
     .rate-notes {
       margin-top: 14px;
       font-size: 0.85rem;
-      color: #6f6255;
+      color: var(--muted);
       line-height: 1.7;
     }
     .rate-notes p { margin: 0; }
 
     /* 二進：購買須知與表單 */
     .notice {
-      background: var(--bg);
-      border-left: 4px solid var(--accent-dark);
+      background: var(--table-bg);
+      border-left: 4px solid var(--navy);
       padding: 16px 18px;
       border-radius: 8px;
       margin-bottom: 22px;
@@ -249,6 +297,7 @@
       display: block;
       margin-bottom: 8px;
       font-size: 1rem;
+      color: var(--navy);
     }
     .notice ul {
       margin: 0;
@@ -265,13 +314,15 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
+      color: var(--navy);
       font-size: 0.95rem;
+      font-weight: 600;
       cursor: pointer;
     }
     .yn-btn.active {
-      background: var(--accent-dark);
+      background: var(--navy);
       color: #fff;
-      border-color: var(--accent-dark);
+      border-color: var(--navy);
     }
     input, select {
       width: 100%;
@@ -280,6 +331,7 @@
       border: 1px solid var(--border);
       font-size: 1rem;
       background: #fff;
+      color: var(--navy);
     }
 
     .actions { display: flex; gap: 10px; margin-top: 22px; }
@@ -295,8 +347,8 @@
       text-decoration: none;
       display: inline-block;
     }
-    .btn-primary { background: var(--accent-dark); color: #fff; }
-    .btn-secondary { background: var(--accent-soft); color: var(--accent-dark); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-secondary { background: var(--navy-soft); color: var(--navy); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .err {
@@ -312,10 +364,10 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
-      background: var(--bg);
+      background: var(--table-bg);
       margin: 18px 0;
     }
-    .contact-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .contact-box h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--navy); }
     .contact-box p { margin: 0 0 14px; font-size: 0.92rem; color: var(--muted); }
 
     @media (max-width: 600px) {
@@ -334,10 +386,18 @@
     <!-- 一進 -->
     <section class="page active" id="page-1">
       <div class="card">
-        <!-- 最上方 Banner -->
-        <div class="banner">
-          <h1>凃a住宿券團購</h1>
-          <p>先看五館介紹、加價與優惠差額，再前往下一步填寫登記</p>
+        <!-- 最上方 16:9 雙頁輪播 Banner（占位） -->
+        <div class="carousel" id="banner-carousel" aria-label="Banner 輪播">
+          <div class="carousel-track" id="carousel-track">
+            <div class="slide" data-src="">16:9 Banner 占位 1</div>
+            <div class="slide" data-src="">16:9 Banner 占位 2</div>
+          </div>
+          <button type="button" class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="上一頁">‹</button>
+          <button type="button" class="carousel-btn next" onclick="moveSlide(1)" aria-label="下一頁">›</button>
+          <div class="carousel-dots" id="carousel-dots">
+            <button type="button" class="dot active" onclick="goSlide(0)" aria-label="第 1 頁"></button>
+            <button type="button" class="dot" onclick="goSlide(1)" aria-label="第 2 頁"></button>
+          </div>
         </div>
 
         <!-- 第一區 Tab：五館 -->
@@ -518,7 +578,7 @@
         desc: '亞洲唯一圖書館共構五星酒店，座落亞洲新灣區內，擁絕美高空懸眺泳池。\n拍照打卡，你就是 IG 上最ㄅㄧㄤˋ的靚仔！',
         phone: '07-333-3999',
         address: '高雄市前鎮區林森四路189號',
-        photos: ['', '']
+        photos: ['./images/kaohsiung-exterior.jpg', './images/kaohsiung-room.jpg']
       },
       {
         name: '桃城茶樣子',
@@ -526,7 +586,7 @@
         desc: '全台最美飯店得主，世界首座以阿里山高山茶為題的旅店，在以 24 節氣為名的客房透過五感（聞到、聽到、看到、喝到、觸感）感受茶。\n泳池還沒修好，有在努力了，敬請期待。',
         phone: '05-228-0555',
         address: '嘉義市東區忠孝路516號',
-        photos: ['', '']
+        photos: ['./images/taocheng-exterior.jpg', './images/taocheng-room.jpg']
       },
       {
         name: '潭日月',
@@ -534,7 +594,7 @@
         desc: '文風武格、東方書院主題。\n全台最美飯店得主，湖景第一排、文武廟好鄰居，擁有湖景早餐、湖景咖啡廳與湖景酒吧。用票直接入住，但更推薦加點小錢，仁山行政房。',
         phone: '049-285-5366',
         address: '南投縣魚池鄉中正路58號',
-        photos: ['', '']
+        photos: ['./images/sunmoonlake-exterior.jpg', './images/sunmoonlake-room.jpg']
       },
       {
         name: '淡水吹風',
@@ -542,7 +602,7 @@
         desc: '以馬偕博士的時光寄旅為主題，緊鄰淡江大橋及漁人碼頭輕軌站，北海岸旅遊第一首選。\n提醒淡水離台北市車程約 40–60 分鐘，不推薦要去台北市區遊玩的人使用。',
         phone: '02-2805-1212',
         address: '新北市淡水區沙崙路27號',
-        photos: ['', '']
+        photos: ['./images/tamsui-exterior.jpg', './images/tamsui-room.jpg']
       },
       {
         name: '花蓮山知道',
@@ -550,7 +610,7 @@
         desc: '高山大海原石文化主題，花蓮火車站斜對面步行 3 分鐘抵達，上述所有分館交通便利之最。',
         phone: '03-8333-111',
         address: '花蓮縣花蓮市國聯里國聯一路39號',
-        photos: ['', '']
+        photos: ['./images/hualien-exterior.jpg', './images/hualien-room.jpg']
       }
     ];
 
@@ -605,6 +665,35 @@
     };
     let activeHotel = 0;
     let activeRate = 'addon';
+    let slideIndex = 0;
+    let touchStartX = 0;
+
+    function renderCarousel() {
+      const track = document.getElementById('carousel-track');
+      track.style.transform = `translateX(-${slideIndex * 100}%)`;
+      document.querySelectorAll('#carousel-dots .dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === slideIndex);
+      });
+    }
+
+    function moveSlide(delta) {
+      slideIndex = (slideIndex + delta + 2) % 2;
+      renderCarousel();
+    }
+
+    function goSlide(index) {
+      slideIndex = index;
+      renderCarousel();
+    }
+
+    const carouselEl = document.getElementById('banner-carousel');
+    carouselEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    carouselEl.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 40) moveSlide(diff < 0 ? 1 : -1);
+    });
 
     function renderHotels() {
       const tagsEl = document.getElementById('hotel-tags');
@@ -731,6 +820,7 @@
       goStep(1);
     }
 
+    renderCarousel();
     renderHotels();
     renderRates();
   </script>
