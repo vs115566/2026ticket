@@ -24,7 +24,9 @@
       --shadow: 0 6px 20px rgba(22, 50, 83, 0.08);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -275,6 +277,22 @@
     .hotel-desc {
       font-size: 0.95rem;
       color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .hotel-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .hotel-meta a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
     }
 
     /* 票券資訊表 */
@@ -602,6 +620,10 @@
             <div class="hotel-body">
               <h3 class="hotel-name">高雄｜承億酒店 TAI Urban Resort</h3>
               <p class="hotel-desc">亞灣區地標級都會度假酒店，高空無邊際泳池與絕佳港灣視野，適合想徹底放鬆的質感旅行。</p>
+              <div class="hotel-meta">
+                <div>地址：高雄市前鎮區林森四路 189 號</div>
+                <div>電話：<a href="tel:073333999">07-333-3999</a></div>
+              </div>
             </div>
           </article>
         </div>
@@ -615,6 +637,10 @@
             <div class="hotel-body">
               <h3 class="hotel-name">嘉義｜桃城茶樣子</h3>
               <p class="hotel-desc">以阿里山茶文化為主題的設計旅店，頂樓無邊際泳池與高空酒吧極具人氣，嘉義小旅行首選。</p>
+              <div class="hotel-meta">
+                <div>地址：嘉義市東區忠孝路 516 號</div>
+                <div>電話：<a href="tel:052280555">05-228-0555</a></div>
+              </div>
             </div>
           </article>
         </div>
@@ -628,6 +654,10 @@
             <div class="hotel-body">
               <h3 class="hotel-name">南投｜潭日月</h3>
               <p class="hotel-desc">坐擁日月潭文武廟制高點湖景，東方美學建築揉合山光水色，推開窗就是靜謐潭面。</p>
+              <div class="hotel-meta">
+                <div>地址：南投縣魚池鄉中正路 58 號</div>
+                <div>電話：<a href="tel:0492855366">04-9285-5366</a></div>
+              </div>
             </div>
           </article>
         </div>
@@ -641,6 +671,10 @@
             <div class="hotel-body">
               <h3 class="hotel-name">新北｜淡水吹風</h3>
               <p class="hotel-desc">鄰近漁人碼頭與海風步道，結合淡水歷史意象與輕鬆慢旅步調，週末輕旅行剛剛好。</p>
+              <div class="hotel-meta">
+                <div>地址：新北市淡水區沙崙路 27 號</div>
+                <div>電話：<a href="tel:0228051212">02-2805-1212</a></div>
+              </div>
             </div>
           </article>
         </div>
@@ -654,6 +688,10 @@
             <div class="hotel-body">
               <h3 class="hotel-name">花蓮｜花蓮山知道</h3>
               <p class="hotel-desc">距花蓮火車站步行即達，館內融入山海石藝元素與攀岩牆空間，東部出遊交通超便利。</p>
+              <div class="hotel-meta">
+                <div>地址：花蓮縣花蓮市國聯一路 39 號</div>
+                <div>電話：<a href="tel:038336686">03-833-6686</a></div>
+              </div>
             </div>
           </article>
         </div>
@@ -862,8 +900,8 @@
           </div>
 
           <div class="form-group">
-            <label for="buyerEmail">電子信箱</label>
-            <input type="email" id="buyerEmail" class="required" placeholder="請確認為正確電子郵件" />
+            <label for="buyerEmail">電子信箱<span class="required">*</span></label>
+            <input type="email" id="buyerEmail" class="form-control" placeholder="請確認為正確電子郵件" required />
           </div>
 
           <div class="form-group">
@@ -1016,9 +1054,9 @@
         return;
       }
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-  showError('請填寫正確的電子信箱。');
-  return;
-}
+        showError('請填寫正確的電子信箱。');
+        return;
+      }
       if (!qty || qty < 1) {
         showError('購買張數至少為 1 張。');
         return;
@@ -1072,4 +1110,3 @@
   </script>
 </body>
 </html>
-```[cite: 10, 13, 14, 15]
