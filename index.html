@@ -388,15 +388,18 @@
       <div class="card">
         <!-- 最上方 16:9 雙頁輪播 Banner（占位） -->
         <div class="carousel" id="banner-carousel" aria-label="Banner 輪播">
-          <div class="carousel-track" id="carousel-track">
-            <div class="slide" data-src="">16:9 Banner 占位 1</div>
-            <div class="slide" data-src="">16:9 Banner 占位 2</div>
+<div class="carousel-track" id="carousel-track">
+  <div class="slide"><img src="./images/banner1.webp" alt="Banner 1" /></div>
+  <div class="slide"><img src="./images/banner2.webp" alt="Banner 2" /></div>
+  <div class="slide"><img src="./images/banner3.webp" alt="Banner 3" /></div>
+</div>
           </div>
           <button type="button" class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="上一頁">‹</button>
           <button type="button" class="carousel-btn next" onclick="moveSlide(1)" aria-label="下一頁">›</button>
           <div class="carousel-dots" id="carousel-dots">
             <button type="button" class="dot active" onclick="goSlide(0)" aria-label="第 1 頁"></button>
             <button type="button" class="dot" onclick="goSlide(1)" aria-label="第 2 頁"></button>
+            <button type="button" class="dot" onclick="goSlide(2)" aria-label="第 3 頁"></button>
           </div>
         </div>
 
@@ -677,7 +680,7 @@
     }
 
     function moveSlide(delta) {
-      slideIndex = (slideIndex + delta + 2) % 2;
+slideIndex = (slideIndex + delta + 2) % 2;
       renderCarousel();
     }
 
