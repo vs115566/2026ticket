@@ -76,7 +76,7 @@
       border-radius: var(--radius);
       background: var(--navy-dark);
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 10px;
       touch-action: pan-y;
     }
 
@@ -128,13 +128,10 @@
     .carousel-btn.next { right: 10px; }
 
     .carousel-dots {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
       display: flex;
+      justify-content: center;
       gap: 8px;
-      z-index: 5;
+      margin-bottom: 20px;
     }
 
     .carousel-dots .dot {
@@ -142,14 +139,14 @@
       height: 9px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.5);
+      background: rgba(22, 50, 83, 0.25);
       cursor: pointer;
       padding: 0;
       transition: all 0.2s;
     }
 
     .carousel-dots .dot.active {
-      background: var(--white);
+      background: var(--navy);
       transform: scale(1.25);
     }
 
@@ -672,11 +669,12 @@
         </div>
         <button type="button" class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="上一張">&#8249;</button>
         <button type="button" class="carousel-btn next" onclick="moveSlide(1)" aria-label="下一張">&#8250;</button>
-        <div class="carousel-dots" id="carousel-dots">
-          <button type="button" class="dot active" onclick="goSlide(0)" aria-label="第 1 頁"></button>
-          <button type="button" class="dot" onclick="goSlide(1)" aria-label="第 2 頁"></button>
-          <button type="button" class="dot" onclick="goSlide(2)" aria-label="第 3 頁"></button>
-        </div>
+      </div>
+
+      <div class="carousel-dots" id="carousel-dots">
+        <button type="button" class="dot active" onclick="goSlide(0)" aria-label="第 1 頁"></button>
+        <button type="button" class="dot" onclick="goSlide(1)" aria-label="第 2 頁"></button>
+        <button type="button" class="dot" onclick="goSlide(2)" aria-label="第 3 頁"></button>
       </div>
 
       <!-- 2. 五個分館 TAB -->
