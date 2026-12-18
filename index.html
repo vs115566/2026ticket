@@ -175,15 +175,24 @@
     /* TAB 樣式 */
     .tab-bar {
       display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
       gap: 8px;
-      flex-wrap: wrap;
       margin-bottom: 16px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
-      flex: 1 1 auto;
+      flex: 0 0 auto;
+      white-space: nowrap;
       min-width: 110px;
-      padding: 10px 12px;
+      padding: 10px 14px;
       border: 1px solid var(--navy);
       border-radius: 8px;
       background: var(--white);
@@ -639,10 +648,9 @@
         padding: 18px 16px;
       }
       .tab-btn {
-        flex: 1 1 calc(33.33% - 8px);
-        min-width: 0;
-        font-size: 0.85rem;
-        padding: 9px 6px;
+        min-width: 96px;
+        font-size: 0.88rem;
+        padding: 9px 12px;
       }
     }
   </style>
@@ -696,7 +704,7 @@
 擁絕美高空懸眺泳池
 
 拍照打卡
-你就是IG上最ㄅㄧㄤˋ的靚仔！
+你就是IG最ㄅㄧㄤˋ的靚仔！
 </p>
               <div class="hotel-meta">
                 <div>地址：高雄市前鎮區林森四路 189 號</div>
@@ -786,102 +794,97 @@
 上述所有分館交通便利之最</p>
               <div class="hotel-meta">
                 <div>地址：花蓮縣花蓮市國聯一路 39 號</div>
-                <div>電話：<a href="tel:038336686">03-833-3111</a></div>
+                <div>電話：<a href="tel:038333111">03-833-3111</a></div>
               </div>
             </div>
           </article>
         </div>
       </div>
 
-      <!-- 3. 兩個票券說明 TAB -->
+      <!-- 3A. 固定顯示：票券介紹 -->
       <div class="card">
-        <h2 class="section-title">票券說明</h2>
-        <div class="tab-bar" role="tablist" aria-label="票券說明切換">
-          <button type="button" class="tab-btn active" onclick="switchInfoTab(0)">票券介紹</button>
-          <button type="button" class="tab-btn" onclick="switchInfoTab(1)">加價與優惠</button>
+        <h2 class="section-title">票券介紹</h2>
+        <div class="price-highlight">
+          <span class="label">每張住宿券</span>
+          <span class="value">$1,699</span>
+        </div>
+        <table class="spec-list">
+          <tr><th>使用效期</th><td>無限期</td></tr>
+          <tr><th>有無早餐</th><td>附 2 客早餐</td></tr>
+          <tr><th>如何訂房</th><td>一律採電話訂房</td></tr>
+          <tr><th>入住房型</th><td>標準雙人房</td></tr>
+          <tr><th>可否加價升級房型</th><td>可以</td></tr>
+          <tr><th>可否加人 / 加床</th><td>參閱各分館網頁</td></tr>
+        </table>
+      </div>
+
+      <!-- 3B. 獨立 TAB：加價說明 / 優惠推薦 -->
+      <div class="card">
+        <h2 class="section-title">加價說明 / 優惠推薦</h2>
+        <div class="subtab-bar" role="tablist" aria-label="加價與優惠子分頁">
+          <button type="button" class="subtab-btn active" onclick="switchSubTab(0)">加價說明</button>
+          <button type="button" class="subtab-btn" onclick="switchSubTab(1)">優惠推薦</button>
         </div>
 
-        <div class="tab-panel active" data-info-panel>
-          <div class="price-highlight">
-            <span class="label">每張住宿券</span>
-            <span class="value">$1,699</span>
+        <div class="subtab-panel active" data-sub-panel>
+          <div class="rate-table-wrap">
+            <table class="rate-table">
+              <thead>
+                <tr><th>館別</th><th>平日</th><th>旺日</th><th>假日</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>淡水吹風</td><td>憑券入住</td><td>憑券入住</td><td>憑券入住</td></tr>
+                <tr><td>花蓮山知道</td><td>憑券入住</td><td>憑券入住</td><td>憑券入住</td></tr>
+                <tr><td>嘉義桃城茶樣子</td><td>憑券入住</td><td>+400</td><td>+1,500</td></tr>
+                <tr><td>南投潭日月</td><td>憑券入住</td><td>+800</td><td>+1,500</td></tr>
+                <tr><td>高雄承億酒店</td><td>+2,500</td><td>+3,000</td><td>+4,000</td></tr>
+              </tbody>
+            </table>
           </div>
-          <table class="spec-list">
-            <tr><th>使用效期</th><td>無限期</td></tr>
-            <tr><th>有無早餐</th><td>附 2 客早餐</td></tr>
-            <tr><th>如何訂房</th><td>一律採電話訂房</td></tr>
-            <tr><th>入住房型</th><td>標準雙人房</td></tr>
-            <tr><th>可否加價升級房型</th><td>可以</td></tr>
-            <tr><th>可否加人 / 加床</th><td>參閱各分館網頁</td></tr>
-          </table>
         </div>
 
-        <div class="tab-panel" data-info-panel>
-          <div class="subtab-bar" role="tablist" aria-label="加價與優惠子分頁">
-            <button type="button" class="subtab-btn active" onclick="switchSubTab(0)">加價說明</button>
-            <button type="button" class="subtab-btn" onclick="switchSubTab(1)">優惠推薦</button>
+        <div class="subtab-panel" data-sub-panel>
+          <div class="rate-table-wrap">
+            <table class="rate-table">
+              <thead>
+                <tr><th>館別</th><th>平日</th><th>旺日</th><th>假日</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>淡水吹風</td><td>普通</td><td>普通</td>
+                  <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,100</span></td>
+                </tr>
+                <tr>
+                  <td>花蓮山知道</td><td>普通</td><td>普通</td>
+                  <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,200</span></td>
+                </tr>
+                <tr>
+                  <td>嘉義桃城茶樣子</td>
+                  <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,100</span></td>
+                  <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,400</span></td>
+                  <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約2,000</span></td>
+                </tr>
+                <tr>
+                  <td>南投潭日月</td>
+                  <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約2,200</span></td>
+                  <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約1,800</span></td>
+                  <td><span class="badge-deal badge-super">超划算</span><span class="sub-save">省約2,500</span></td>
+                </tr>
+                <tr>
+                  <td>高雄承億酒店</td>
+                  <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約2,400</span></td>
+                  <td><span class="badge-deal badge-super">超划算</span><span class="sub-save">省約2,700</span></td>
+                  <td><span class="badge-deal badge-super">超划算</span><span class="sub-save">省約3,200</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+        </div>
 
-          <div class="subtab-panel active" data-sub-panel>
-            <div class="rate-table-wrap">
-              <table class="rate-table">
-                <thead>
-                  <tr><th>館別</th><th>平日</th><th>旺日</th><th>假日</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>淡水吹風</td><td>憑券入住</td><td>憑券入住</td><td>憑券入住</td></tr>
-                  <tr><td>花蓮山知道</td><td>憑券入住</td><td>憑券入住</td><td>憑券入住</td></tr>
-                  <tr><td>嘉義桃城茶樣子</td><td>憑券入住</td><td>+400</td><td>+1,500</td></tr>
-                  <tr><td>南投潭日月</td><td>憑券入住</td><td>+800</td><td>+1,500</td></tr>
-                  <tr><td>高雄承億酒店</td><td>+2,500</td><td>+3,000</td><td>+4,000</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="subtab-panel" data-sub-panel>
-            <div class="rate-table-wrap">
-              <table class="rate-table">
-                <thead>
-                  <tr><th>館別</th><th>平日</th><th>旺日</th><th>假日</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>淡水吹風</td><td>普通</td><td>普通</td>
-                    <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,100</span></td>
-                  </tr>
-                  <tr>
-                    <td>花蓮山知道</td><td>普通</td><td>普通</td>
-                    <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,200</span></td>
-                  </tr>
-                  <tr>
-                    <td>嘉義桃城茶樣子</td>
-                    <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,100</span></td>
-                    <td><span class="badge-deal badge-good">划算</span><span class="sub-save">省約1,400</span></td>
-                    <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約2,000</span></td>
-                  </tr>
-                  <tr>
-                    <td>南投潭日月</td>
-                    <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約2,200</span></td>
-                    <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約1,800</span></td>
-                    <td><span class="badge-deal badge-super">超划算</span><span class="sub-save">省約2,500</span></td>
-                  </tr>
-                  <tr>
-                    <td>高雄承億酒店</td>
-                    <td><span class="badge-deal badge-great">很划算</span><span class="sub-save">省約2,400</span></td>
-                    <td><span class="badge-deal badge-super">超划算</span><span class="sub-save">省約2,700</span></td>
-                    <td><span class="badge-deal badge-super">超划算</span><span class="sub-save">省約3,200</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="rate-notes">
-            <p>※推薦欄位之優惠差額，依官網早鳥價比較</p>
-            <p>※各日期定義請參考 <a href="https://www.hotelday.com.tw/" target="_blank" rel="noopener">承億文旅平假日定義</a>、<a href="https://www.taiurbanresort.com.tw/" target="_blank" rel="noopener">高雄承億酒店平假日定義</a>。</p>
-            <p>※暑假、連假價格另計，春節不適用。</p>
-          </div>
+        <div class="rate-notes">
+          <p>※推薦欄位之優惠差額，依官網早鳥價比較</p>
+          <p>※各日期定義請參考 <a href="https://hotelday.com.tw/calendar/" target="_blank" rel="noopener">承億文旅平假日定義</a>、<a href="https://www.taiurbanresort.com.tw/booking/39/" target="_blank" rel="noopener">高雄承億酒店平假日定義</a>。</p>
+          <p>※暑假、連假價格另計，春節不適用。</p>
         </div>
       </div>
 
@@ -1001,7 +1004,7 @@
     </section>
 
     <footer>
-      凃a住宿券團購
+      Powered by vs1155 · 2026
     </footer>
   </main>
 
@@ -1052,14 +1055,6 @@
     function switchHotelTab(index) {
       const btns = document.querySelectorAll('[aria-label="分館切換"] .tab-btn');
       const panels = document.querySelectorAll('[data-hotel-panel]');
-      btns.forEach((btn, i) => btn.classList.toggle('active', i === index));
-      panels.forEach((panel, i) => panel.classList.toggle('active', i === index));
-    }
-
-    // 票券說明 TAB
-    function switchInfoTab(index) {
-      const btns = document.querySelectorAll('[aria-label="票券說明切換"] .tab-btn');
-      const panels = document.querySelectorAll('[data-info-panel]');
       btns.forEach((btn, i) => btn.classList.toggle('active', i === index));
       panels.forEach((panel, i) => panel.classList.toggle('active', i === index));
     }
