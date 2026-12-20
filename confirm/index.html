@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>凃a住宿券付款資料</title>
+  <meta name="description" content="感謝大家預訂 票券將於一月中下旬陸續寄出" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="凃a住宿券付款資料" />
+  <meta property="og:description" content="感謝大家預訂 票券將於一月中下旬陸續寄出" />
+  <meta property="og:image" content="https://vs115566.github.io/2026ticket/images/banner1.webp" />
+  <style>
+    :root {
+      --navy: #163253;
+      --navy-dark: #0f233b;
+      --navy-light: #e8eef5;
+      --white: #ffffff;
+      --bg: #f4f6f9;
+      --text: #1f2937;
+      --muted: #5a6573;
+      --border: #d9e1ea;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(22, 50, 83, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.site-header {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header.site-header h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    main.container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* 16:9 圖片預留區（沿用主頁輪播容器規範） */
+    .banner-16-9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .banner-16-9 img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      padding-left: 12px;
+      border-left: 4px solid var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .notice-lead {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    /* 收款帳號區塊 */
+    .bank-box {
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      color: var(--navy);
+    }
+
+    .bank-box-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bank-line {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .account-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .copy-account-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--navy);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--navy);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-account-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .copy-tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--navy-light);
+      color: var(--navy);
+    }
+
+    .copy-feedback {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    /* 表單元件（沿用主頁樣式） */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group .required {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .lookup-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(22, 50, 83, 0.12);
+    }
+
+    .form-control:disabled {
+      background: #eef2f6;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-inline {
+      width: auto;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 12px 20px;
+      border: 1px solid var(--navy);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* 狀態提示 */
+    .error-msg {
+      color: var(--danger);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .error-msg a {
+      color: var(--danger);
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 帶出訂單資訊格 */
+    .order-summary {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+    }
+
+    .order-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .order-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .order-value {
+      font-size: 1.02rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    /* I欄：雙圓圈互斥選取（沿用主頁 .yn-option 邏輯） */
+    .yn-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .yn-option {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      background: #f8fafc;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .yn-option input[type="radio"] {
+      accent-color: var(--navy);
+      width: 16px;
+      height: 16px;
+    }
+
+    .yn-option:has(input:checked) {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .addr-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+      transition: opacity 0.2s;
+    }
+
+    .addr-panel.is-disabled {
+      opacity: 0.5;
+    }
+
+    .addr-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 96px;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* 送出前確認勾選 */
+    .check-box-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 20px 0 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .check-box-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .owner-help {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .owner-help a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* 完成畫面（沿用主頁 .success-box） */
+    .success-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--navy-light);
+      color: var(--navy);
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-weight: 700;
+    }
+
+    .success-box h3 {
+      color: var(--navy);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .success-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px 16px;
+      }
+      .order-summary {
+        grid-template-columns: 1fr;
+      }
+      .addr-top-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .addr-top-grid input {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>凃a住宿券付款資料</h1>
+  </header>
+
+  <main class="container">
+    <!-- 16:9 圖片預留區 -->
+    <div class="banner-16-9">
+      <!-- 圖片備妥後，取消下方註解並填入圖片路徑即可 -->
+      <!-- <img src="./images/payment-banner.webp" alt="凃a住宿券付款資料" /> -->
+      <span>16:9 圖片預留區</span>
+    </div>
+
+    <!-- 收款帳號資訊 -->
+    <div class="card">
+      <h2 class="section-title">匯款帳戶資訊</h2>
+      <p class="notice-lead">
+        感謝您的訂購<br />
+        再麻煩將對應金額轉帳到以下帳戶
+      </p>
+      <div class="bank-box">
+        <div class="bank-box-title">收款帳號</div>
+        <div class="bank-line">代碼：(013)國泰世華銀行</div>
+        <div class="account-row">
+          <span>帳號：</span>
+          <button type="button" class="copy-account-btn" id="copyAccountBtn" title="點擊複製帳號">
+            <span>209506259661</span>
+            <span class="copy-tag">複製</span>
+          </button>
+          <span class="copy-feedback" id="copyFeedback"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步驟一：手機查詢 -->
+    <div class="card" id="lookupCard">
+      <h2 class="section-title">查詢訂購資料</h2>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="phoneInput">請輸入訂購時填寫的手機號碼<span class="required">*</span></label>
+        <div class="lookup-row">
+          <input
+            type="tel"
+            id="phoneInput"
+            class="form-control"
+            maxlength="10"
+            inputmode="numeric"
+            placeholder="09 開頭共 10 碼數字"
+          />
+          <button type="button" class="btn-primary btn-inline" id="searchBtn">查詢</button>
+        </div>
+      </div>
+      <div id="lookupMsg" class="error-msg"></div>
+    </div>
+
+    <!-- 步驟二：核對訂單與填寫匯款／收件資料 -->
+    <div class="card hidden" id="detailCard">
+      <h2 class="section-title">訂購明細核對</h2>
+      <div class="order-summary">
+        <div class="order-item">
+          <div class="order-label">姓名</div>
+          <div class="order-value" id="valName">-</div>
+        </div>
+        <div class="order-item">
+          <div class="order-label">電話</div>
+          <div class="order-value" id="valPhone">-</div>
+        </div>
+        <div class="order-item full">
+          <div class="order-label">電子郵件</div>
+          <div class="order-value" id="valEmail">-</div>
+        </div>
+        <div class="order-item">
+          <div class="order-label">購買張數</div>
+          <div class="order-value" id="valQty">-</div>
+        </div>
+        <div class="order-item">
+          <div class="order-label">應匯金額（含郵資）</div>
+          <div class="order-value" id="valAmount">-</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">填寫匯款與收件資訊</h2>
+      <form id="paymentForm" novalidate>
+        <div class="form-group">
+          <label for="payDate">匯款日期<span class="required">*</span></label>
+          <input type="date" id="payDate" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+          <label for="last5">帳號後五碼<span class="required">*</span></label>
+          <input
+            type="text"
+            id="last5"
+            class="form-control"
+            maxlength="5"
+            inputmode="numeric"
+            placeholder="請輸入轉出帳號末五碼（5 碼數字）"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>收件地址 / 取件方式<span class="required">*</span></label>
+          <div class="yn-group">
+            <label class="yn-option">
+              <input type="radio" name="deliveryType" value="pickup" />
+              <span>嘉義自取</span>
+            </label>
+            <label class="yn-option">
+              <input type="radio" name="deliveryType" value="delivery" />
+              <span>填寫收件地址</span>
+            </label>
+          </div>
+
+          <div class="addr-panel is-disabled" id="addrPanel">
+            <div class="addr-top-grid">
+              <select id="citySelect" class="form-control" disabled>
+                <option value="">選擇縣市</option>
+              </select>
+              <select id="distSelect" class="form-control" disabled>
+                <option value="">選擇鄉鎮市區</option>
+              </select>
+              <input
+                type="text"
+                id="zipInput"
+                class="form-control"
+                maxlength="3"
+                inputmode="numeric"
+                placeholder="郵遞區號"
+                disabled
+              />
+            </div>
+            <input
+              type="text"
+              id="streetInput"
+              class="form-control"
+              placeholder="請輸入路街巷弄號樓（選擇嘉義自取時免填）"
+              disabled
+            />
+          </div>
+        </div>
+
+        <label class="check-box-row">
+          <input type="checkbox" id="confirmCheck" />
+          <span>我確認資訊正確</span>
+        </label>
+        <p class="owner-help">
+          有錯誤聯絡團購主 <a href="https://line.me/ti/p/mtULF2PP_0" target="_blank" rel="noopener">凃a</a>
+        </p>
+
+        <div id="submitError" class="error-msg"></div>
+
+        <button type="submit" id="submitBtn" class="btn-primary" disabled>確認送出付款資料</button>
+      </form>
+    </div>
+
+    <!-- 完成畫面 -->
+    <div class="card hidden" id="doneCard">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h3>付款資料已送出</h3>
+        <p>感謝大家預訂，票券將於一月中下旬陸續寄出，並以電子郵件通知。</p>
+        <a href="./index.html" class="btn-secondary">返回團購主頁</a>
+      </div>
+    </div>
+
+    <footer>
+      Powered by vs1155 · 2026
+    </footer>
+  </main>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbybbDMFKBz71FJ7djnYHVgxq0gJKp6gdaRvc7GnL5_vFhuDgnUEdnILsKZ9IcR757qn/exec';
+    const OWNER_LINE_URL = 'https://line.me/ti/p/mtULF2PP_0';
+
+    // 台灣行政區與 3 碼郵遞區號
+    const TW_ZIP = {
+      "基隆市": {"仁愛區":"200","信義區":"201","中正區":"202","中山區":"203","安樂區":"204","暖暖區":"205","七堵區":"206"},
+      "臺北市": {"中正區":"100","大同區":"103","中山區":"104","松山區":"105","大安區":"106","萬華區":"108","信義區":"110","士林區":"111","北投區":"112","內湖區":"114","南港區":"115","文山區":"116"},
+      "新北市": {"萬里區":"207","金山區":"208","板橋區":"220","汐止區":"221","深坑區":"222","石碇區":"223","瑞芳區":"224","平溪區":"226","雙溪區":"227","貢寮區":"228","新店區":"231","坪林區":"232","烏來區":"233","永和區":"234","中和區":"235","土城區":"236","三峽區":"237","樹林區":"238","鶯歌區":"239","三重區":"241","新莊區":"242","泰山區":"243","林口區":"244","蘆洲區":"247","五股區":"248","八里區":"249","淡水區":"251","三芝區":"252","石門區":"253"},
+      "桃園市": {"中壢區":"320","平鎮區":"324","龍潭區":"325","楊梅區":"326","新屋區":"327","觀音區":"328","桃園區":"330","龜山區":"333","八德區":"334","大溪區":"335","復興區":"336","大園區":"337","蘆竹區":"338"},
+      "新竹市": {"東區":"300","北區":"300","香山區":"300"},
+      "新竹縣": {"竹北市":"302","湖口鄉":"303","新豐鄉":"304","新埔鎮":"305","關西鎮":"306","芎林鄉":"307","寶山鄉":"308","竹東鎮":"310","五峰鄉":"311","橫山鄉":"312","尖石鄉":"313","北埔鄉":"314","峨眉鄉":"315"},
+      "苗栗縣": {"竹南鎮":"350","頭份市":"351","三灣鄉":"352","南庄鄉":"353","獅潭鄉":"354","後龍鎮":"356","通霄鎮":"357","苑裡鎮":"358","苗栗市":"360","造橋鄉":"361","頭屋鄉":"362","公館鄉":"363","大湖鄉":"364","泰安鄉":"365","銅鑼鄉":"366","三義鄉":"367","西湖鄉":"368","卓蘭鎮":"369"},
+      "臺中市": {"中區":"400","東區":"401","南區":"402","西區":"403","北區":"404","北屯區":"406","西屯區":"407","南屯區":"408","太平區":"411","大里區":"412","霧峰區":"413","烏日區":"414","豐原區":"420","后里區":"421","石岡區":"422","東勢區":"423","和平區":"424","新社區":"426","潭子區":"427","大雅區":"428","神岡區":"429","大肚區":"432","沙鹿區":"433","龍井區":"434","梧棲區":"435","清水區":"436","大甲區":"437","外埔區":"438","大安區":"439"},
+      "彰化縣": {"彰化市":"500","芬園鄉":"502","花壇鄉":"503","秀水鄉":"504","鹿港鎮":"505","福興鄉":"506","線西鄉":"507","和美鎮":"508","伸港鄉":"509","員林市":"510","社頭鄉":"511","永靖鄉":"512","埔心鄉":"513","溪湖鎮":"514","大村鄉":"515","埔鹽鄉":"516","田中鎮":"520","北斗鎮":"521","田尾鄉":"522","埤頭鄉":"523","溪州鄉":"524","竹塘鄉":"525","二林鎮":"526","大城鄉":"527","芳苑鄉":"528","二水鄉":"530"},
+      "南投縣": {"南投市":"540","中寮鄉":"541","草屯鎮":"542","國姓鄉":"544","埔里鎮":"545","仁愛鄉":"546","名間鄉":"551","集集鎮":"552","水里鄉":"553","魚池鄉":"555","信義鄉":"556","竹山鎮":"557","鹿谷鄉":"558"},
+      "雲林縣": {"斗南鎮":"630","大埤鄉":"631","虎尾鎮":"632","土庫鎮":"633","褒忠鄉":"634","東勢鄉":"635","臺西鄉":"636","崙背鄉":"637","麥寮鄉":"638","斗六市":"640","林內鄉":"643","古坑鄉":"646","莿桐鄉":"647","西螺鎮":"648","二崙鄉":"649","崙背鄉":"637","北港鎮":"651","水林鄉":"652","口湖鄉":"653","四湖鄉":"654","元長鄉":"655"},
+      "嘉義市": {"東區":"600","西區":"600"},
+      "嘉義縣": {"番路鄉":"602","梅山鄉":"603","竹崎鄉":"604","阿里山鄉":"605","中埔鄉":"606","大埔鄉":"607","水上鄉":"608","鹿草鄉":"611","太保市":"612","朴子市":"613","東石鄉":"614","六腳鄉":"615","新港鄉":"616","民雄鄉":"621","大林鎮":"622","溪口鄉":"623","義竹鄉":"624","布袋鎮":"625"},
+      "臺南市": {"中西區":"700","東區":"701","南區":"702","北區":"704","安平區":"708","安南區":"709","永康區":"710","歸仁區":"711","新化區":"712","左鎮區":"713","玉井區":"714","楠西區":"715","南化區":"716","仁德區":"717","關廟區":"718","龍崎區":"719","官田區":"720","麻豆區":"721","佳里區":"722","西港區":"723","七股區":"724","將軍區":"725","學甲區":"726","北門區":"727","新營區":"730","後壁區":"731","白河區":"732","東山區":"733","六甲區":"734","下營區":"735","柳營區":"736","鹽水區":"737","善化區":"741","大內區":"742","山上區":"743","新市區":"744","安定區":"745"},
+      "高雄市": {"新興區":"800","前金區":"801","苓雅區":"802","鹽埕區":"803","鼓山區":"804","旗津區":"805","前鎮區":"806","三民區":"807","楠梓區":"811","小港區":"812","左營區":"813","仁武區":"814","大社區":"815","東沙群島":"817","南沙群島":"819","岡山區":"820","路竹區":"821","阿蓮區":"822","田寮區":"823","燕巢區":"824","橋頭區":"825","梓官區":"826","彌陀區":"827","永安區":"828","湖內區":"829","鳳山區":"830","大寮區":"831","林園區":"832","鳥松區":"833","大樹區":"840","旗山區":"842","美濃區":"843","六龜區":"844","內門區":"845","杉林區":"846","甲仙區":"847","桃源區":"848","那瑪夏區":"849","茂林區":"851","茄萣區":"852"},
+      "屏東縣": {"屏東市":"900","三地門鄉":"901","霧臺鄉":"902","瑪家鄉":"903","九如鄉":"904","里港鄉":"905","高樹鄉":"906","鹽埔鄉":"907","長治鄉":"908","麟洛鄉":"909","竹田鄉":"911","內埔鄉":"912","萬丹鄉":"913","潮州鎮":"920","泰武鄉":"921","來義鄉":"922","萬巒鄉":"923","崁頂鄉":"924","新埤鄉":"925","南州鄉":"926","林邊鄉":"927","東港鎮":"928","琉球鄉":"929","佳冬鄉":"931","新園鄉":"932","枋寮鄉":"940","枋山鄉":"941","春日鄉":"942","獅子鄉":"943","車城鄉":"944","牡丹鄉":"945","恆春鎮":"946","滿州鄉":"947"},
+      "宜蘭縣": {"宜蘭市":"260","頭城鎮":"261","礁溪鄉":"262","壯圍鄉":"263","員山鄉":"264","羅東鎮":"265","三星鄉":"266","大同鄉":"267","五結鄉":"268","冬山鄉":"269","蘇澳鎮":"270","南澳鄉":"272","釣魚臺":"290"},
+      "花蓮縣": {"花蓮市":"970","新城鄉":"971","秀林鄉":"972","吉安鄉":"973","壽豐鄉":"974","鳳林鎮":"975","光復鄉":"976","豐濱鄉":"977","瑞穗鄉":"978","萬榮鄉":"979","玉里鎮":"981","卓溪鄉":"982","富里鄉":"983"},
+      "臺東縣": {"臺東市":"950","綠島鄉":"951","蘭嶼鄉":"952","延平鄉":"953","卑南鄉":"954","鹿野鄉":"955","關山鎮":"956","海端鄉":"957","池上鄉":"958","東河鄉":"959","成功鎮":"961","長濱鄉":"962","太麻里鄉":"963","金峰鄉":"964","大武鄉":"965","達仁鄉":"966"},
+      "澎湖縣": {"馬公市":"880","西嶼鄉":"881","望安鄉":"882","七美鄉":"883","白沙鄉":"884","湖西鄉":"885"},
+      "金門縣": {"金沙鎮":"890","金湖鎮":"891","金寧鄉":"892","金城鎮":"893","烈嶼鄉":"894","烏坵鄉":"896"},
+      "連江縣": {"南竿鄉":"209","北竿鄉":"210","莒光鄉":"211","東引鄉":"212"}
+    };
+
+    let verifiedPhone = '';
+
+    // 1. 帳號一鍵複製
+    const copyAccountBtn = document.getElementById('copyAccountBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    copyAccountBtn.addEventListener('click', async () => {
+      const account = '209506259661';
+      try {
+        await navigator.clipboard.writeText(account);
+      } catch (e) {
+        const tmp = document.createElement('textarea');
+        tmp.value = account;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      copyFeedback.textContent = '✓ 已複製帳號';
+      setTimeout(() => { copyFeedback.textContent = ''; }, 2500);
+    });
+
+    // 2. 初始化縣市與郵遞區號連動
+    const citySelect = document.getElementById('citySelect');
+    const distSelect = document.getElementById('distSelect');
+    const zipInput = document.getElementById('zipInput');
+    const streetInput = document.getElementById('streetInput');
+    const addrPanel = document.getElementById('addrPanel');
+
+    Object.keys(TW_ZIP).forEach((city) => {
+      const opt = document.createElement('option');
+      opt.value = city;
+      opt.textContent = city;
+      citySelect.appendChild(opt);
+    });
+
+    citySelect.addEventListener('change', () => {
+      const city = citySelect.value;
+      distSelect.innerHTML = '<option value="">選擇鄉鎮市區</option>';
+      zipInput.value = '';
+      if (city && TW_ZIP[city]) {
+        Object.keys(TW_ZIP[city]).forEach((dist) => {
+          const opt = document.createElement('option');
+          opt.value = dist;
+          opt.textContent = dist;
+          distSelect.appendChild(opt);
+        });
+      }
+    });
+
+    distSelect.addEventListener('change', () => {
+      const city = citySelect.value;
+      const dist = distSelect.value;
+      if (city && dist && TW_ZIP[city] && TW_ZIP[city][dist]) {
+        zipInput.value = TW_ZIP[city][dist];
+      } else {
+        zipInput.value = '';
+      }
+    });
+
+    // 3. I欄：嘉義自取 vs 填寫收件地址 互斥控制
+    document.querySelectorAll('input[name="deliveryType"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const isDelivery = radio.value === 'delivery' && radio.checked;
+        addrPanel.classList.toggle('is-disabled', !isDelivery);
+        citySelect.disabled = !isDelivery;
+        distSelect.disabled = !isDelivery;
+        zipInput.disabled = !isDelivery;
+        streetInput.disabled = !isDelivery;
+
+        if (!isDelivery) {
+          citySelect.value = '';
+          distSelect.innerHTML = '<option value="">選擇鄉鎮市區</option>';
+          zipInput.value = '';
+          streetInput.value = '';
+        }
+      });
+    });
+
+    // 4. 勾選確認後才啟用送出鈕
+    const confirmCheck = document.getElementById('confirmCheck');
+    const submitBtn = document.getElementById('submitBtn');
+    confirmCheck.addEventListener('change', () => {
+      submitBtn.disabled = !confirmCheck.checked;
+    });
+
+    // 限制純數字輸入
+    const phoneInput = document.getElementById('phoneInput');
+    const last5Input = document.getElementById('last5');
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+    });
+    last5Input.addEventListener('input', () => {
+      last5Input.value = last5Input.value.replace(/\D/g, '').slice(0, 5);
+    });
+    zipInput.addEventListener('input', () => {
+      zipInput.value = zipInput.value.replace(/\D/g, '').slice(0, 3);
+    });
+
+    function showBoxError(el, html) {
+      el.innerHTML = html;
+      el.style.display = 'block';
+    }
+
+    function hideBoxError(el) {
+      el.innerHTML = '';
+      el.style.display = 'none';
+    }
+
+    // 5. 手機查詢驗證
+    const searchBtn = document.getElementById('searchBtn');
+    const lookupMsg = document.getElementById('lookupMsg');
+    const detailCard = document.getElementById('detailCard');
+
+    searchBtn.addEventListener('click', async () => {
+      hideBoxError(lookupMsg);
+      detailCard.classList.add('hidden');
+      verifiedPhone = '';
+
+      const phone = phoneInput.value.trim();
+      if (!/^09\d{8}$/.test(phone)) {
+        showBoxError(lookupMsg, '手機號碼格式不正確，請輸入 09 開頭的 10 碼純數字。');
+        return;
+      }
+
+      searchBtn.disabled = true;
+      searchBtn.textContent = '查詢中...';
+
+      try {
+        const res = await fetch(`${GAS_URL}?phone=${encodeURIComponent(phone)}`);
+        const result = await res.json();
+
+        if (result.status === 'OK' && result.data) {
+          verifiedPhone = result.data.phone;
+          document.getElementById('valName').textContent = result.data.name || '-';
+          document.getElementById('valPhone').textContent = result.data.phone || '-';
+          document.getElementById('valEmail').textContent = result.data.email || '-';
+          document.getElementById('valQty').textContent = `${result.data.qty} 張`;
+          const amtNum = Number(result.data.amount);
+          document.getElementById('valAmount').textContent = isNaN(amtNum)
+            ? result.data.amount
+            : `$${amtNum.toLocaleString('zh-TW')}`;
+
+          detailCard.classList.remove('hidden');
+          detailCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (result.status === 'DUPLICATE_PHONE') {
+          showBoxError(
+            lookupMsg,
+            `該電話號碼重複 請聯絡團購主<a href="${OWNER_LINE_URL}" target="_blank" rel="noopener">凃a</a>`
+          );
+        } else if (result.status === 'ALREADY_SUBMITTED') {
+          showBoxError(
+            lookupMsg,
+            `該電話已經完成回報 請洽團購主 <a href="${OWNER_LINE_URL}" target="_blank" rel="noopener">凃a</a>`
+          );
+        } else {
+          showBoxError(
+            lookupMsg,
+            `${result.message || '查無此手機號碼的訂購資料'}，若有疑問請聯絡團購主 <a href="${OWNER_LINE_URL}" target="_blank" rel="noopener">凃a</a>`
+          );
+        }
+      } catch (err) {
+        showBoxError(
+          lookupMsg,
+          `連線查詢失敗，請稍後再試或聯絡團購主 <a href="${OWNER_LINE_URL}" target="_blank" rel="noopener">凃a</a>`
+        );
+      } finally {
+        searchBtn.disabled = false;
+        searchBtn.textContent = '查詢';
+      }
+    });
+
+    // 6. 送出付款與收件資訊
+    const paymentForm = document.getElementById('paymentForm');
+    const submitError = document.getElementById('submitError');
+
+    paymentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideBoxError(submitError);
+
+      if (!verifiedPhone) {
+        showBoxError(submitError, '請先完成上方手機號碼查詢。');
+        return;
+      }
+
+      const payDate = document.getElementById('payDate').value.trim();
+      const last5 = last5Input.value.trim();
+      const deliveryRadio = document.querySelector('input[name="deliveryType"]:checked');
+      const deliveryType = deliveryRadio ? deliveryRadio.value : '';
+
+      if (!payDate) {
+        showBoxError(submitError, '請選擇匯款日期。');
+        return;
+      }
+      if (!/^\d{5}$/.test(last5)) {
+        showBoxError(submitError, '請填寫正確的 5 碼數字帳號末五碼。');
+        return;
+      }
+      if (!deliveryType) {
+        showBoxError(submitError, '請選擇「嘉義自取」或「填寫收件地址」。');
+        return;
+      }
+
+      let zip = '';
+      let fullStreet = '';
+      if (deliveryType === 'delivery') {
+        const city = citySelect.value;
+        const dist = distSelect.value;
+        zip = zipInput.value.trim();
+        const street = streetInput.value.trim();
+
+        if (!city || !dist) {
+          showBoxError(submitError, '請選擇縣市與鄉鎮市區。');
+          return;
+        }
+        if (!/^\d{3}$/.test(zip)) {
+          showBoxError(submitError, '請確認 3 碼郵遞區號。');
+          return;
+        }
+        if (!street) {
+          showBoxError(submitError, '請填寫詳細收件地址。');
+          return;
+        }
+        fullStreet = `${city}${dist}${street}`;
+      }
+
+      if (!confirmCheck.checked) {
+        showBoxError(submitError, '請先勾選「我確認資訊正確」。');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '送出中...';
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            phone: verifiedPhone,
+            payDate,
+            last5,
+            deliveryType,
+            zip,
+            address: fullStreet
+          })
+        });
+        const result = await res.json();
+
+        if (result.status === 'SUCCESS') {
+          document.getElementById('lookupCard').classList.add('hidden');
+          detailCard.classList.add('hidden');
+          document.getElementById('doneCard').classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (result.status === 'ALREADY_SUBMITTED') {
+          showBoxError(
+            submitError,
+            `該電話已經完成回報 請洽團購主 <a href="${OWNER_LINE_URL}" target="_blank" rel="noopener">凃a</a>`
+          );
+        } else if (result.status === 'DUPLICATE_PHONE') {
+          showBoxError(
+            submitError,
+            `該電話號碼重複 請聯絡團購主<a href="${OWNER_LINE_URL}" target="_blank" rel="noopener">凃a</a>`
+          );
+        } else {
+          showBoxError(
+            submitError,
+            `${result.message || '送出失敗'}，請聯絡團購主 <a href="${OWNER_LINE_URL}" target="_blank" rel="noopener">凃a</a>`
+          );
+        }
+      } catch (err) {
+        showBoxError(
+          submitError,
+          `網路連線異常，請稍後再試或聯絡團購主 <a href="${OWNER_LINE_URL}" target="_blank" rel="noopener">凃a</a>`
+        );
+      } finally {
+        submitBtn.disabled = !confirmCheck.checked;
+        submitBtn.textContent = '確認送出付款資料';
+      }
+    });
+  </script>
+</body>
+</html>
