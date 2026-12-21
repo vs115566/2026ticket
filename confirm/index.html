@@ -238,7 +238,7 @@
       font-weight: 700;
       letter-spacing: 0.05em;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s, opacity 0.2s;
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -248,6 +248,13 @@
     .btn-primary:disabled {
       background: #94a3b8;
       cursor: not-allowed;
+    }
+
+    #continuePayBtn:disabled {
+      background: #64748b;
+      color: #f8fafc;
+      opacity: 0.92;
+      letter-spacing: 0.04em;
     }
 
     .btn-inline {
@@ -635,7 +642,7 @@
       </div>
 
       <div class="continue-wrap">
-        <button type="button" class="btn-primary" id="continuePayBtn">繼續付款</button>
+        <button type="button" class="btn-primary" id="continuePayBtn" disabled>10秒後繼續</button>
       </div>
     </div>
 
@@ -843,7 +850,31 @@
     const bankCard = document.getElementById('bankCard');
     const lookupCard = document.getElementById('lookupCard');
 
+    const AD_LOCK_SECONDS = 10;
+    const adUnlockTime = Date.now() + AD_LOCK_SECONDS * 1000;
+
+    function updateContinueButtonLock() {
+      const remaining = Math.ceil((adUnlockTime - Date.now()) / 1000);
+      if (remaining > 0) {
+        continuePayBtn.disabled = true;
+        continuePayBtn.textContent = `${remaining}秒後繼續`;
+        return false;
+      }
+      continuePayBtn.disabled = false;
+      continuePayBtn.textContent = '繼續付款';
+      return true;
+    }
+
+    if (!updateContinueButtonLock()) {
+      const adTimer = setInterval(() => {
+        if (updateContinueButtonLock()) {
+          clearInterval(adTimer);
+        }
+      }, 250);
+    }
+
     continuePayBtn.addEventListener('click', () => {
+      if (continuePayBtn.disabled) return;
       introCard.classList.add('hidden');
       topBanner.classList.remove('hidden');
       bankCard.classList.remove('hidden');
