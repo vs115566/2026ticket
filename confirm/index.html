@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="凃a住宿券付款資料" />
   <meta property="og:description" content="感謝大家預訂 票券將於一月中下旬陸續寄出" />
-  <meta property="og:image" content="https://vs115566.github.io/2026ticket/images/banner1.webp" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/banner99.webp" />
   <style>
     :root {
       --navy: #163253;
@@ -21,6 +21,8 @@
       --border: #d9e1ea;
       --danger: #b91c1c;
       --success: #15803d;
+      --line-green: #06c755;
+      --line-green-dark: #05b04b;
       --radius: 12px;
       --shadow: 0 6px 20px rgba(22, 50, 83, 0.08);
     }
@@ -68,7 +70,7 @@
       padding: 20px 16px 64px;
     }
 
-    /* 16:9 圖片預留區（沿用主頁輪播容器規範） */
+    /* 16:9 單一橫幅區 */
     .banner-16-9 {
       position: relative;
       width: 100%;
@@ -79,13 +81,6 @@
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy);
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
     }
 
     .banner-16-9 img {
@@ -186,7 +181,7 @@
       color: var(--success);
     }
 
-    /* 表單元件（沿用主頁樣式） */
+    /* 表單元件 */
     .form-group {
       margin-bottom: 16px;
     }
@@ -276,7 +271,7 @@
       text-align: center;
       text-decoration: none;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 16px;
     }
 
     /* 狀態提示 */
@@ -333,7 +328,7 @@
       word-break: break-all;
     }
 
-    /* I欄：雙圓圈互斥選取（沿用主頁 .yn-option 邏輯） */
+    /* I欄：雙圓圈互斥選取 */
     .yn-group {
       display: flex;
       gap: 10px;
@@ -420,36 +415,141 @@
       text-decoration: underline;
     }
 
-    /* 完成畫面（沿用主頁 .success-box） */
+    /* 完成與感謝廣告畫面 */
     .success-box {
       text-align: center;
-      padding: 20px 10px;
+      padding: 12px 6px 8px;
     }
 
     .success-icon {
-      width: 60px;
-      height: 60px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: var(--navy-light);
       color: var(--navy);
-      font-size: 30px;
+      font-size: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       font-weight: 700;
     }
 
     .success-box h3 {
       color: var(--navy);
-      font-size: 1.3rem;
-      margin-bottom: 10px;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
     }
 
-    .success-box p {
+    .success-lead {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       margin-bottom: 18px;
+    }
+
+    /* 2-3 四張 16:9 滑動輪播（圓點在圖片外，無左右箭頭） */
+    .promo-carousel-wrap {
+      margin-bottom: 16px;
+    }
+
+    .promo-viewport {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      display: flex;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--navy-light);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .promo-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .promo-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .promo-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .promo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s;
+    }
+
+    .promo-dot.active {
+      width: 22px;
+      background: var(--navy);
+    }
+
+    /* 2-4 補充文案與 LINE 圖示連結 */
+    .promo-note-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 14px;
+      text-align: center;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .line-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--line-green);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 10px rgba(6, 199, 85, 0.25);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .line-icon-link:hover {
+      background: var(--line-green-dark);
+      transform: translateY(-1px);
+    }
+
+    .line-icon-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
     }
 
     footer {
@@ -481,15 +581,16 @@
   </header>
 
   <main class="container">
-    <!-- 16:9 圖片預留區 -->
+    <!-- 單一 16:9 橫幅（不滑動） -->
     <div class="banner-16-9">
-      <!-- 圖片備妥後，取消下方註解並填入圖片路徑即可 -->
-      <!-- <img src="./images/payment-banner.webp" alt="凃a住宿券付款資料" /> -->
-      <span>16:9 圖片預留區</span>
+      <img
+        src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/banner99.webp"
+        alt="凃a住宿券付款資料"
+      />
     </div>
 
     <!-- 收款帳號資訊 -->
-    <div class="card">
+    <div class="card" id="bankCard">
       <h2 class="section-title">匯款帳戶資訊</h2>
       <p class="notice-lead">
         感謝您的訂購<br />
@@ -630,12 +731,60 @@
       </form>
     </div>
 
-    <!-- 完成畫面 -->
+    <!-- 完成與感謝廣告畫面 -->
     <div class="card hidden" id="doneCard">
       <div class="success-box">
         <div class="success-icon">✓</div>
+        <!-- 2-1 主標 -->
         <h3>付款資料已送出</h3>
-        <p>感謝大家預訂，票券將於一月中下旬陸續寄出，並以電子郵件通知。</p>
+        <!-- 2-2 說明 -->
+        <p class="success-lead">感謝大家預訂，票券將於一月中下旬陸續寄出，並以電子郵件通知。</p>
+
+        <!-- 2-3 四張 16:9 滑動照片（圓點在圖片外，無左右箭頭；搜尋 www.admin.com.tw/01 即可替換） -->
+        <div class="promo-carousel-wrap">
+          <div class="promo-viewport" id="promoViewport">
+            <div class="promo-slide">
+              <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/water.webp" alt="推薦商品 1" />
+            </div>
+            <div class="promo-slide">
+              <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/health.png" alt="推薦商品 2" />
+            </div>
+            <div class="promo-slide">
+              <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/air.png" alt="推薦商品 3" />
+            </div>
+            <div class="promo-slide">
+              <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/banner99.webp" alt="推薦商品 4" />
+            </div>
+          </div>
+          <div class="promo-dots" id="promoDots" aria-label="圖片切換圓點">
+            <button type="button" class="promo-dot active" data-index="0" aria-label="第 1 張"></button>
+            <button type="button" class="promo-dot" data-index="1" aria-label="第 2 張"></button>
+            <button type="button" class="promo-dot" data-index="2" aria-label="第 3 張"></button>
+            <button type="button" class="promo-dot" data-index="3" aria-label="第 4 張"></button>
+          </div>
+        </div>
+
+        <!-- 2-4 補充文案與 LINE 圖示好友連結 -->
+        <div class="promo-note-box">
+          <p>
+            小弟目前有兼職經營安麗事業<br />
+            倘若有淨水器、空氣清淨機保健食品等採購需求<br />
+            歡迎跟我聯繫
+          </p>
+          <a
+            href="https://line.me/ti/p/mtULF2PP_0"
+            target="_blank"
+            rel="noopener"
+            class="line-icon-link"
+            aria-label="加 LINE 好友聯繫"
+          >
+            <svg class="line-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+            </svg>
+            <span>加 LINE 聯繫凃a</span>
+          </a>
+        </div>
+
         <a href="./index.html" class="btn-secondary">返回團購主頁</a>
       </div>
     </div>
@@ -925,6 +1074,7 @@
         const result = await res.json();
 
         if (result.status === 'SUCCESS') {
+          document.getElementById('bankCard').classList.add('hidden');
           document.getElementById('lookupCard').classList.add('hidden');
           detailCard.classList.add('hidden');
           document.getElementById('doneCard').classList.remove('hidden');
@@ -955,6 +1105,31 @@
         submitBtn.textContent = '確認送出付款資料';
       }
     });
+
+    // 7. 完成頁 4 張滑動輪播圓點連動
+    const promoViewport = document.getElementById('promoViewport');
+    const promoDots = document.querySelectorAll('#promoDots .promo-dot');
+
+    if (promoViewport && promoDots.length) {
+      promoViewport.addEventListener('scroll', () => {
+        const width = promoViewport.clientWidth;
+        if (!width) return;
+        const idx = Math.round(promoViewport.scrollLeft / width);
+        promoDots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === idx);
+        });
+      }, { passive: true });
+
+      promoDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.dataset.index) || 0;
+          promoViewport.scrollTo({
+            left: idx * promoViewport.clientWidth,
+            behavior: 'smooth'
+          });
+        });
+      });
+    }
   </script>
 </body>
 </html>
