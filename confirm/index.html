@@ -415,7 +415,7 @@
       text-decoration: underline;
     }
 
-    /* 完成與感謝廣告畫面 */
+    /* 完成畫面 */
     .success-box {
       text-align: center;
       padding: 12px 6px 8px;
@@ -447,7 +447,7 @@
       margin-bottom: 18px;
     }
 
-    /* 2-3 四張 16:9 滑動輪播（圓點在圖片外，無左右箭頭） */
+    /* 四張 16:9 滑動輪播（圓點在圖片外，無左右箭頭） */
     .promo-carousel-wrap {
       margin-bottom: 16px;
     }
@@ -512,7 +512,7 @@
       background: var(--navy);
     }
 
-    /* 2-4 補充文案與 LINE 圖示連結 */
+    /* 補充文案與 LINE 圖示連結 */
     .promo-note-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -552,6 +552,10 @@
       flex-shrink: 0;
     }
 
+    .continue-wrap {
+      margin-top: 18px;
+    }
+
     footer {
       text-align: center;
       font-size: 0.85rem;
@@ -581,8 +585,62 @@
   </header>
 
   <main class="container">
-    <!-- 單一 16:9 橫幅（不滑動） -->
-    <div class="banner-16-9" id="topBanner">
+    <!-- Step 0：原完成頁的四張 16:9 滑動照片與廣告文字（僅放「繼續付款」） -->
+    <div class="card" id="introCard">
+      <h2 class="section-title">團購主好物分享</h2>
+
+      <div class="promo-carousel-wrap">
+        <div class="promo-viewport" id="promoViewport">
+          <div class="promo-slide">
+            <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/water.webp" alt="推薦商品 1" />
+          </div>
+          <div class="promo-slide">
+            <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/health.png" alt="推薦商品 2" />
+          </div>
+          <div class="promo-slide">
+            <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/air.png" alt="推薦商品 3" />
+          </div>
+          <div class="promo-slide">
+            <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/banner99.webp" alt="推薦商品 4" />
+          </div>
+        </div>
+        <div class="promo-dots" id="promoDots" aria-label="圖片切換圓點">
+          <button type="button" class="promo-dot active" data-index="0" aria-label="第 1 張"></button>
+          <button type="button" class="promo-dot" data-index="1" aria-label="第 2 張"></button>
+          <button type="button" class="promo-dot" data-index="2" aria-label="第 3 張"></button>
+          <button type="button" class="promo-dot" data-index="3" aria-label="第 4 張"></button>
+        </div>
+      </div>
+
+      <div class="promo-note-box">
+        <p>
+          【無法略過的廣告】<br />
+          感謝支持本次的團購<br />
+          除了旅宿本業以外小弟尚有兼職經營安麗事業<br />
+          倘若有淨水器、空氣清淨機保健食品等採購需求<br />
+          歡迎跟我聯繫
+        </p>
+        <a
+          href="https://line.me/ti/p/mtULF2PP_0"
+          target="_blank"
+          rel="noopener"
+          class="line-icon-link"
+          aria-label="加 LINE 好友聯繫"
+        >
+          <svg class="line-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+          </svg>
+          <span>加 LINE 聯繫凃a</span>
+        </a>
+      </div>
+
+      <div class="continue-wrap">
+        <button type="button" class="btn-primary" id="continuePayBtn">繼續付款</button>
+      </div>
+    </div>
+
+    <!-- 單一 16:9 橫幅（不滑動，點擊繼續付款後顯示） -->
+    <div class="banner-16-9 hidden" id="topBanner">
       <img
         src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/banner99.webp"
         alt="凃a住宿券付款資料"
@@ -590,7 +648,7 @@
     </div>
 
     <!-- 收款帳號資訊 -->
-    <div class="card" id="bankCard">
+    <div class="card hidden" id="bankCard">
       <h2 class="section-title">匯款帳戶資訊</h2>
       <p class="notice-lead">
         感謝您的訂購<br />
@@ -611,7 +669,7 @@
     </div>
 
     <!-- 步驟一：手機查詢 -->
-    <div class="card" id="lookupCard">
+    <div class="card hidden" id="lookupCard">
       <h2 class="section-title">查詢訂購資料</h2>
       <div class="form-group" style="margin-bottom:0;">
         <label for="phoneInput">請輸入訂購時填寫的手機號碼<span class="required">*</span></label>
@@ -731,60 +789,12 @@
       </form>
     </div>
 
-    <!-- 完成與感謝廣告畫面 -->
+    <!-- 完成畫面（僅放返回團購主頁） -->
     <div class="card hidden" id="doneCard">
       <div class="success-box">
         <div class="success-icon">✓</div>
-        <!-- 2-1 主標 -->
         <h3>付款資料已送出</h3>
-        <!-- 2-2 說明 -->
         <p class="success-lead">感謝大家預訂，票券將於一月中下旬陸續寄出，並以電子郵件通知。</p>
-
-        <!-- 2-3 四張 16:9 滑動照片（圓點在圖片外，無左右箭頭；搜尋 www.admin.com.tw/01 即可替換） -->
-        <div class="promo-carousel-wrap">
-          <div class="promo-viewport" id="promoViewport">
-            <div class="promo-slide">
-              <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/water.webp" alt="推薦商品 1" />
-            </div>
-            <div class="promo-slide">
-              <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/health.png" alt="推薦商品 2" />
-            </div>
-            <div class="promo-slide">
-              <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/air.png" alt="推薦商品 3" />
-            </div>
-            <div class="promo-slide">
-              <img src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/banner99.webp" alt="推薦商品 4" />
-            </div>
-          </div>
-          <div class="promo-dots" id="promoDots" aria-label="圖片切換圓點">
-            <button type="button" class="promo-dot active" data-index="0" aria-label="第 1 張"></button>
-            <button type="button" class="promo-dot" data-index="1" aria-label="第 2 張"></button>
-            <button type="button" class="promo-dot" data-index="2" aria-label="第 3 張"></button>
-            <button type="button" class="promo-dot" data-index="3" aria-label="第 4 張"></button>
-          </div>
-        </div>
-
-        <!-- 2-4 補充文案與 LINE 圖示好友連結 -->
-        <div class="promo-note-box">
-          <p>
-            小弟目前有兼職經營安麗事業<br />
-            倘若有淨水器、空氣清淨機保健食品等採購需求<br />
-            歡迎跟我聯繫
-          </p>
-          <a
-            href="https://line.me/ti/p/mtULF2PP_0"
-            target="_blank"
-            rel="noopener"
-            class="line-icon-link"
-            aria-label="加 LINE 好友聯繫"
-          >
-            <svg class="line-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
-            </svg>
-            <span>加 LINE 聯繫凃a</span>
-          </a>
-        </div>
-
         <a href="./index.html" class="btn-secondary">返回團購主頁</a>
       </div>
     </div>
@@ -810,7 +820,7 @@
       "臺中市": {"中區":"400","東區":"401","南區":"402","西區":"403","北區":"404","北屯區":"406","西屯區":"407","南屯區":"408","太平區":"411","大里區":"412","霧峰區":"413","烏日區":"414","豐原區":"420","后里區":"421","石岡區":"422","東勢區":"423","和平區":"424","新社區":"426","潭子區":"427","大雅區":"428","神岡區":"429","大肚區":"432","沙鹿區":"433","龍井區":"434","梧棲區":"435","清水區":"436","大甲區":"437","外埔區":"438","大安區":"439"},
       "彰化縣": {"彰化市":"500","芬園鄉":"502","花壇鄉":"503","秀水鄉":"504","鹿港鎮":"505","福興鄉":"506","線西鄉":"507","和美鎮":"508","伸港鄉":"509","員林市":"510","社頭鄉":"511","永靖鄉":"512","埔心鄉":"513","溪湖鎮":"514","大村鄉":"515","埔鹽鄉":"516","田中鎮":"520","北斗鎮":"521","田尾鄉":"522","埤頭鄉":"523","溪州鄉":"524","竹塘鄉":"525","二林鎮":"526","大城鄉":"527","芳苑鄉":"528","二水鄉":"530"},
       "南投縣": {"南投市":"540","中寮鄉":"541","草屯鎮":"542","國姓鄉":"544","埔里鎮":"545","仁愛鄉":"546","名間鄉":"551","集集鎮":"552","水里鄉":"553","魚池鄉":"555","信義鄉":"556","竹山鎮":"557","鹿谷鄉":"558"},
-      "雲林縣": {"斗南鎮":"630","大埤鄉":"631","虎尾鎮":"632","土庫鎮":"633","褒忠鄉":"634","東勢鄉":"635","臺西鄉":"636","崙背鄉":"637","麥寮鄉":"638","斗六市":"640","林內鄉":"643","古坑鄉":"646","莿桐鄉":"647","西螺鎮":"648","二崙鄉":"649","崙背鄉":"637","北港鎮":"651","水林鄉":"652","口湖鄉":"653","四湖鄉":"654","元長鄉":"655"},
+      "雲林縣": {"斗南鎮":"630","大埤鄉":"631","虎尾鎮":"632","土庫鎮":"633","褒忠鄉":"634","東勢鄉":"635","臺西鄉":"636","崙背鄉":"637","麥寮鄉":"638","斗六市":"640","林內鄉":"643","古坑鄉":"646","莿桐鄉":"647","西螺鎮":"648","二崙鄉":"649","北港鎮":"651","水林鄉":"652","口湖鄉":"653","四湖鄉":"654","元長鄉":"655"},
       "嘉義市": {"東區":"600","西區":"600"},
       "嘉義縣": {"番路鄉":"602","梅山鄉":"603","竹崎鄉":"604","阿里山鄉":"605","中埔鄉":"606","大埔鄉":"607","水上鄉":"608","鹿草鄉":"611","太保市":"612","朴子市":"613","東石鄉":"614","六腳鄉":"615","新港鄉":"616","民雄鄉":"621","大林鎮":"622","溪口鄉":"623","義竹鄉":"624","布袋鎮":"625"},
       "臺南市": {"中西區":"700","東區":"701","南區":"702","北區":"704","安平區":"708","安南區":"709","永康區":"710","歸仁區":"711","新化區":"712","左鎮區":"713","玉井區":"714","楠西區":"715","南化區":"716","仁德區":"717","關廟區":"718","龍崎區":"719","官田區":"720","麻豆區":"721","佳里區":"722","西港區":"723","七股區":"724","將軍區":"725","學甲區":"726","北門區":"727","新營區":"730","後壁區":"731","白河區":"732","東山區":"733","六甲區":"734","下營區":"735","柳營區":"736","鹽水區":"737","善化區":"741","大內區":"742","山上區":"743","新市區":"744","安定區":"745"},
@@ -825,6 +835,21 @@
     };
 
     let verifiedPhone = '';
+
+    // 0. 點擊「繼續付款」切換至原本第一頁（橫幅＋匯款帳號＋手機查詢）
+    const continuePayBtn = document.getElementById('continuePayBtn');
+    const introCard = document.getElementById('introCard');
+    const topBanner = document.getElementById('topBanner');
+    const bankCard = document.getElementById('bankCard');
+    const lookupCard = document.getElementById('lookupCard');
+
+    continuePayBtn.addEventListener('click', () => {
+      introCard.classList.add('hidden');
+      topBanner.classList.remove('hidden');
+      bankCard.classList.remove('hidden');
+      lookupCard.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     // 1. 帳號一鍵複製
     const copyAccountBtn = document.getElementById('copyAccountBtn');
@@ -1074,9 +1099,10 @@
         const result = await res.json();
 
         if (result.status === 'SUCCESS') {
-          document.getElementById('topBanner').classList.add('hidden');
-          document.getElementById('bankCard').classList.add('hidden');
-          document.getElementById('lookupCard').classList.add('hidden');
+          introCard.classList.add('hidden');
+          topBanner.classList.add('hidden');
+          bankCard.classList.add('hidden');
+          lookupCard.classList.add('hidden');
           detailCard.classList.add('hidden');
           document.getElementById('doneCard').classList.remove('hidden');
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1107,7 +1133,7 @@
       }
     });
 
-    // 7. 完成頁 4 張滑動輪播圓點連動
+    // 7. 4 張滑動輪播圓點連動
     const promoViewport = document.getElementById('promoViewport');
     const promoDots = document.querySelectorAll('#promoDots .promo-dot');
 
