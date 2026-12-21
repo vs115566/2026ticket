@@ -582,7 +582,7 @@
 
   <main class="container">
     <!-- 單一 16:9 橫幅（不滑動） -->
-    <div class="banner-16-9">
+    <div class="banner-16-9" id="topBanner">
       <img
         src="https://raw.githubusercontent.com/vs115566/2026ticket/refs/heads/main/images/banner99.webp"
         alt="凃a住宿券付款資料"
@@ -1074,6 +1074,7 @@
         const result = await res.json();
 
         if (result.status === 'SUCCESS') {
+          document.getElementById('topBanner').classList.add('hidden');
           document.getElementById('bankCard').classList.add('hidden');
           document.getElementById('lookupCard').classList.add('hidden');
           detailCard.classList.add('hidden');
